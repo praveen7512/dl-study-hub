@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praveen's DL &amp; AI Study Hub</title>
+<style>
+:root{
+  --bg:#f6f5ff; --ink:#1f2140; --muted:#5b5e80; --card:#ffffff;
+  --c1:#7c3aed; --c2:#ec4899; --c3:#f59e0b; --c4:#10b981; --c5:#0ea5e9; --c6:#ef4444; --c7:#6366f1; --c8:#14b8a6;
+  --shadow:0 6px 20px rgba(60,50,120,.10); --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:#5b21b6}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#eef0ff;padding:1px 6px;border-radius:6px;color:#3730a3}
+header.hero{background:linear-gradient(120deg,#6d28d9 0%,#db2777 50%,#f59e0b 100%);color:#fff;padding:26px 24px 22px;position:relative;overflow:hidden}
+header.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.12)}
+header.hero:before{content:"";position:absolute;right:140px;bottom:-90px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.10)}
+.hero h1{margin:0;font-size:2rem;letter-spacing:-.5px}
+.hero p{margin:6px 0 14px;opacity:.95}
+.hero-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;position:relative;z-index:1}
+.search-wrap{flex:1 1 320px;position:relative}
+#search{width:100%;padding:12px 16px 12px 42px;border-radius:999px;border:none;font-size:1rem;outline:none;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.search-wrap:before{content:"🔍";position:absolute;left:15px;top:50%;transform:translateY(-50%)}
+.progress-box{flex:1 1 280px;background:rgba(255,255,255,.18);border-radius:14px;padding:10px 14px;backdrop-filter:blur(4px)}
+.progress-box .lbl{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600}
+.bar{height:12px;background:rgba(255,255,255,.35);border-radius:999px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;width:0;background:linear-gradient(90deg,#fde68a,#fff);transition:width .3s}
+nav.tabs{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e6e3ff;display:flex;gap:6px;overflow-x:auto;padding:10px 14px;scrollbar-width:thin}
+nav.tabs button{flex:0 0 auto;border:none;background:#f1efff;color:#4338ca;padding:9px 14px;border-radius:999px;font-weight:600;font-size:.92rem;cursor:pointer;transition:.15s;white-space:nowrap}
+nav.tabs button:hover{background:#e0dcff}
+nav.tabs button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+nav.tabs button.active{background:linear-gradient(120deg,#7c3aed,#ec4899);color:#fff;box-shadow:0 4px 12px rgba(124,58,237,.35)}
+main{max-width:1240px;margin:0 auto;padding:22px 18px 60px}
+.tab-panel{display:none;animation:fade .25s ease}
+.tab-panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tab-head{display:flex;align-items:center;gap:12px;margin:4px 0 16px}
+.tab-head .ico{font-size:2rem}
+.tab-head h2{margin:0;font-size:1.6rem}
+.tab-head small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 18px 14px;border-top:6px solid var(--c1);position:relative}
+.card h3{margin:0 0 8px;font-size:1.12rem}
+.card ul,.card ol{margin:6px 0 6px 18px;padding:0}
+.card li{margin:3px 0}
+.card.wide{grid-column:1/-1}
+.k-purple{border-top-color:#7c3aed}.k-pink{border-top-color:#ec4899}.k-amber{border-top-color:#f59e0b}
+.k-green{border-top-color:#10b981}.k-blue{border-top-color:#0ea5e9}.k-red{border-top-color:#ef4444}
+.k-indigo{border-top-color:#6366f1}.k-teal{border-top-color:#14b8a6}.k-orange{border-top-color:#f97316}
+.yaad{background:linear-gradient(120deg,#fff7d6,#ffe4f1);border:2px dashed #f59e0b;border-radius:14px;padding:12px 16px;margin:12px 0;font-weight:600}
+.yaad b{color:#b45309}
+.next{background:linear-gradient(120deg,#dcfce7,#dbeafe);border-left:6px solid #10b981;border-radius:12px;padding:12px 16px;margin:18px 0 6px}
+.next b{color:#047857}
+.warn{background:#fff1f2;border-left:6px solid #ef4444;border-radius:12px;padding:10px 14px;margin:10px 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.flow span{background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;padding:6px 10px;border-radius:10px;font-weight:600;font-size:.9rem}
+.flow i{font-style:normal;color:#9333ea;font-weight:700}
+.flow.alt span{background:#fdf2f8;border-color:#fbcfe8;color:#9d174d}
+.codeblock{position:relative;margin:10px 0}
+.codeblock pre{background:#1e1b4b;color:#e0e7ff;padding:14px 14px;border-radius:12px;overflow:auto;margin:0;font-size:.86rem;line-height:1.5}
+.codeblock pre code{background:none;color:inherit;padding:0}
+.copybtn{position:absolute;top:8px;right:8px;border:none;background:#4338ca;color:#fff;border-radius:8px;padding:4px 10px;font-size:.78rem;cursor:pointer}
+.copybtn:hover{background:#6366f1}
+details.qa{background:#fafaff;border:1px solid #e5e7ff;border-radius:12px;padding:8px 12px;margin:8px 0}
+details.qa summary{cursor:pointer;font-weight:600;color:#4338ca}
+details.qa[open]{background:#f5f3ff}
+.pdfbtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pdfbtn{border:none;cursor:pointer;background:linear-gradient(120deg,#0ea5e9,#6366f1);color:#fff;padding:8px 12px;border-radius:10px;font-weight:600;font-size:.86rem;box-shadow:0 3px 10px rgba(14,165,233,.3)}
+.pdfbtn:hover{filter:brightness(1.08)}
+.pdfbtn.alt{background:#fff;color:#4338ca;border:2px solid #c7d2fe;box-shadow:none}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:8px 0}
+th,td{border:1px solid #e5e7eb;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef2ff;color:#3730a3}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{padding:6px 4px;border-bottom:1px dashed #eee}
+.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.chk input{width:18px;height:18px;margin-top:3px;accent-color:#7c3aed;flex:0 0 auto}
+.chk input:checked + span{text-decoration:line-through;color:#9ca3af}
+.chk .grp{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;color:#fff;margin-right:6px}
+.jump{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.jump .j{cursor:pointer;border-radius:14px;padding:14px;color:#fff;font-weight:700;box-shadow:var(--shadow);border:none;text-align:left;font-size:.98rem}
+.jump .j small{display:block;font-weight:500;opacity:.92;margin-top:4px}
+.hidden-search{display:none !important}
+#searchInfo{margin:0 0 12px;color:var(--muted);font-size:.92rem}
+/* PDF library */
+.lib{display:grid;grid-template-columns:340px 1fr;gap:16px}
+.lib-side{display:flex;flex-direction:column;gap:8px;max-height:82vh;overflow:auto;padding-right:4px}
+.lib-item{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:10px 12px;border-left:6px solid #6366f1;cursor:pointer;transition:.15s}
+.lib-item:hover{transform:translateX(3px)}
+.lib-item.active{background:#eef2ff;outline:2px solid #6366f1}
+.lib-item .t{font-weight:700}
+.lib-item .m{font-size:.8rem;color:var(--muted)}
+.lib-item .n{font-size:.86rem;margin-top:2px}
+.lib-item .acts{display:flex;gap:6px;margin-top:6px}
+.lib-item .acts a,.viewer-bar a,.viewer-bar button{font-size:.8rem;text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid #c7d2fe;background:#fff;color:#4338ca;cursor:pointer;font-weight:600}
+.lib-view{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.viewer-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:#f5f3ff;border-bottom:1px solid #e5e7ff}
+.viewer-bar .vt{font-weight:700;flex:1 1 auto}
+.lib-view iframe{width:100%;height:78vh;border:none;background:#525659}
+.lib-note{font-size:.84rem;color:var(--muted);padding:8px 14px}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:.86rem}
+.tag{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:1px 8px;font-size:.75rem;font-weight:700}
+@media (max-width:860px){.lib{grid-template-columns:1fr}.lib-side{max-height:none;flex-direction:row;overflow-x:auto;padding-bottom:6px}.lib-item{min-width:250px}.hero h1{font-size:1.5rem}}
+@media print{nav.tabs,.hero-row{display:none}.tab-panel{display:block !important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>🧠 Praveen's DL &amp; AI Study Hub</h1>
+  <p>Jo bhi ab tak padha hai, sab ek jagah: tabs, checklists, mnemonics aur saare PDFs. Offline chalta hai, bhai 🚀</p>
+  <div class="hero-row">
+    <div class="search-wrap"><input id="search" type="search" placeholder="Search karo: RAG, mel, Fourier, Zygote, LangGraph, PDF..." aria-label="Search"></div>
+    <div class="progress-box">
+      <div class="lbl"><span>📈 Revision progress</span><span id="progText">0 / 0</span></div>
+      <div class="bar"><div id="progBar"></div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabbar" role="tablist" aria-label="Topics"></nav>
+
+<main>
+<p id="searchInfo" hidden></p>
+
+<!-- ============ OVERVIEW ============ -->
+<section class="tab-panel" id="tab-overview" data-title="🗺️ Overview &amp; Checklist" data-icon="🗺️">
+  <div class="tab-head"><span class="ico">🗺️</span><div><h2>Overview &amp; Checklist</h2><small>Poora map + revision checklist + saare PDFs</small></div></div>
+  <div class="grid">
+    <div class="card wide k-purple">
+      <h3>🚀 Quick jump</h3>
+      <div class="jump" id="quickJump"></div>
+    </div>
+
+    <div class="card wide k-green">
+      <h3>✅ Revision Checklist <span class="tag">tick karo, browser yaad rakhega</span></h3>
+      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
+        <ul class="chk">
+          <li><label><input type="checkbox" data-rev="nnfs1"><span><i class="grp" style="background:#7c3aed">DL</i>NNFS L1: neuron = inputs × weights + bias</span></label></li>
+          <li><label><input type="checkbox" data-rev="nnfs2"><span><i class="grp" style="background:#7c3aed">DL</i>NNFS L2: <code>np.dot</code> = neuron / layer / batch</span></label></li>
+          <li><label><input type="checkbox" data-rev="nnfs3"><span><i class="grp" style="background:#7c3aed">DL</i>NNFS L3: layers stack karna (F1 = X·W1ᵀ + b1)</span></label></li>
+          <li><label><input type="checkbox" data-rev="nnfs5"><span><i class="grp" style="background:#7c3aed">DL</i>NNFS L5: <code>np.sum</code>, axis, keepdims, broadcasting</span></label></li>
+          <li><label><input type="checkbox" data-rev="nlp"><span><i class="grp" style="background:#ec4899">NLP</i>NLP pipeline: clean → tokenize → BoW/TF-IDF → embeddings → RNN/LSTM → attention → Transformer → RLHF</span></label></li>
+          <li><label><input type="checkbox" data-rev="sa1"><span><i class="grp" style="background:#ec4899">NLP</i>Self-attention: static → contextual embeddings</span></label></li>
+          <li><label><input type="checkbox" data-rev="sa2"><span><i class="grp" style="background:#ec4899">NLP</i>Self-attention from scratch: mix → dot → softmax → weighted sum, Q/K/V</span></label></li>
+          <li><label><input type="checkbox" data-rev="sa3"><span><i class="grp" style="background:#ec4899">NLP</i>Geometric intuition: arrows, angle, parallelogram</span></label></li>
+          <li><label><input type="checkbox" data-rev="sa4"><span><i class="grp" style="background:#ec4899">NLP</i>"Self" kyun? Luong attention vs self-attention</span></label></li>
+          <li><label><input type="checkbox" data-rev="mha"><span><i class="grp" style="background:#ec4899">NLP</i>Multi-head attention: split → attend → concat → Wᴼ</span></label></li>
+          <li><label><input type="checkbox" data-rev="pe"><span><i class="grp" style="background:#ec4899">NLP</i>Positional encoding: sin/cos waves ADD karo</span></label></li>
+          <li><label><input type="checkbox" data-rev="cv"><span><i class="grp" style="background:#f97316">CV</i>CV roadmap: pixels → CNN → detection → segmentation → ViT</span></label></li>
+        </ul>
+        <ul class="chk">
+          <li><label><input type="checkbox" data-rev="rag1"><span><i class="grp" style="background:#0ea5e9">RAG</i>RAG pipeline: load → chunk → embed → store → retrieve → augment → generate</span></label></li>
+          <li><label><input type="checkbox" data-rev="rag2"><span><i class="grp" style="background:#0ea5e9">RAG</i>Chunking: fixed + overlap, semantic, structural, recursive</span></label></li>
+          <li><label><input type="checkbox" data-rev="stt1"><span><i class="grp" style="background:#14b8a6">STT</i>Waveform, 16 kHz sampling, 25 ms frames / 10 ms hop</span></label></li>
+          <li><label><input type="checkbox" data-rev="stt2"><span><i class="grp" style="background:#14b8a6">STT</i>Mel / Log-Mel / MFCC, mel = 2595·log10(1+f/700)</span></label></li>
+          <li><label><input type="checkbox" data-rev="stt3"><span><i class="grp" style="background:#14b8a6">STT</i>Whisper: Conv1D stem (stride 2) + encoder-decoder</span></label></li>
+          <li><label><input type="checkbox" data-rev="stt4"><span><i class="grp" style="background:#14b8a6">STT</i>ASR history: HMM-GMM → DNN → RNN/LSTM+CTC → LAS</span></label></li>
+          <li><label><input type="checkbox" data-rev="stt5"><span><i class="grp" style="background:#14b8a6">STT</i>Android STT APIs: SpeechRecognizer, on-device (API 31), model download (API 33)</span></label></li>
+          <li><label><input type="checkbox" data-rev="ft1"><span><i class="grp" style="background:#f59e0b">FT</i>Fourier: cycle, Hz, sin/cos/phase, matching game, spectrum, inverse</span></label></li>
+          <li><label><input type="checkbox" data-rev="ft2"><span><i class="grp" style="background:#f59e0b">FT</i>Fourier real-life: EQ, JPEG DCT, MRI k-space, vibration</span></label></li>
+          <li><label><input type="checkbox" data-rev="ft3"><span><i class="grp" style="background:#f59e0b">FT</i>1D vs 2D FT, image frequency vs histogram</span></label></li>
+          <li><label><input type="checkbox" data-rev="ft4"><span><i class="grp" style="background:#f59e0b">FT</i>Fourier ke 7 practice questions khud solve kiye</span></label></li>
+          <li><label><input type="checkbox" data-rev="conv"><span><i class="grp" style="background:#f97316">CONV</i>Convolution: kernel, stride, padding, feature map, 2x2 window</span></label></li>
+          <li><label><input type="checkbox" data-rev="poly"><span><i class="grp" style="background:#f97316">CONV</i>Polynomial multiply = coefficient convolution</span></label></li>
+        </ul>
+        <ul class="chk">
+          <li><label><input type="checkbox" data-rev="sf"><span><i class="grp" style="background:#6366f1">AGENT</i>Software Factory: multi-agent SDLC assembly line</span></label></li>
+          <li><label><input type="checkbox" data-rev="lg"><span><i class="grp" style="background:#6366f1">AGENT</i>LangGraph: State, nodes, edges, cycles, checkpointer, interrupt</span></label></li>
+          <li><label><input type="checkbox" data-rev="hr"><span><i class="grp" style="background:#6366f1">AGENT</i>RAG in coding harness: grep vs embeddings vs Context7 vs CLAUDE.md</span></label></li>
+          <li><label><input type="checkbox" data-rev="sb1"><span><i class="grp" style="background:#ef4444">SBX</i>Agent ↔ sandbox: tool call → harness → SDK/MCP/docker exec</span></label></li>
+          <li><label><input type="checkbox" data-rev="sb2"><span><i class="grp" style="background:#ef4444">SBX</i>Android app sandbox: UID, Zygote, seccomp, SELinux</span></label></li>
+          <li><label><input type="checkbox" data-rev="emu"><span><i class="grp" style="background:#ef4444">SBX</i>Lightweight emulators + speed-ups</span></label></li>
+          <li><label><input type="checkbox" data-rev="aosp"><span><i class="grp" style="background:#ef4444">SBX</i>AOSP open source vs closed GMS / OEM / blobs</span></label></li>
+        </ul>
+      </div>
+      <button class="pdfbtn alt" id="resetProg" style="margin-top:8px">↺ Reset progress</button>
+    </div>
+
+    <div class="card wide k-amber">
+      <h3>🧩 Master YAAD RAKHO (saare mnemonics)</h3>
+      <table>
+        <tr><th>Topic</th><th>Mnemonic</th><th>Matlab</th></tr>
+        <tr><td>NNFS L1</td><td>"Wah! Nani-Nani Laddoo Laayi"</td><td>Why → Neuron → Neuron → Layer → Loop</td></tr>
+        <tr><td>NNFS L2</td><td>"Naan, Lassi, Biryani"</td><td>Neuron → Layer → Batch (ek np.dot)</td></tr>
+        <tr><td>NNFS L3</td><td>"Rasgulla, Samosa, Sev, Laddoo, Laddoo, Falooda"</td><td>Recap → Stack → Shapes → Layer1 → Layer2 → Forward</td></tr>
+        <tr><td>NNFS L5</td><td>"Samosa, Kachori, Bhajiya, Tikki"</td><td>Sum → Keepdims → Broadcasting → Trap</td></tr>
+        <tr><td>NLP</td><td>"Saaf karo → Gino → Padho → Dhyaan do → Bolo"</td><td>clean → count → read → attend → generate</td></tr>
+        <tr><td>Self-attention (what)</td><td>"Ginti → Matlab → Mahaul"</td><td>count → meaning → context</td></tr>
+        <tr><td>Self-attention (code)</td><td>"Milao → Naapo → Baanto → Jodo"</td><td>mix → dot → softmax → add</td></tr>
+        <tr><td>Self-attention (geometry)</td><td>"Ghumao → Naapo → Baanto → Jodo → Kheencho"</td><td>transform → measure → share → add → pull</td></tr>
+        <tr><td>"Self" kyun?</td><td>"Formula wahi, sentence wahi → SELF"</td><td>same 3 equations = attention, same sentence = self</td></tr>
+        <tr><td>Multi-head</td><td>"Kaato → Dekho → Jodo → Milao"</td><td>split heads → attend → concat → Wᴼ mix</td></tr>
+        <tr><td>Positional encoding</td><td>"Gino → Ghumao → Jodo"</td><td>count position → sin/cos → ADD to embedding</td></tr>
+        <tr><td>RAG</td><td>"Laao, Kato, Map, Rakh — Pooch, Dhundo, Jodo, Bolo"</td><td>ingest → chunk → embed → store — query → retrieve → augment → generate</td></tr>
+        <tr><td>Fourier (slides)</td><td>"Leher, Cycle, Hertz — Milao, Sweep, Jodo"</td><td>wave → cycle → Hz → match → spectrum → inverse</td></tr>
+        <tr><td>Fourier (real life)</td><td>"Todo, Tolo, Chhaano, Jodo"</td><td>frequencies mein todo → score tolo → filter → wapas jodo</td></tr>
+      </table>
+    </div>
+
+    <div class="card wide k-blue">
+      <h3>📚 Saare PDFs ek nazar mein <span class="tag" id="pdfCount"></span></h3>
+      <p style="color:var(--muted);margin-top:0">Kisi bhi PDF pe click karo → "All PDFs" tab mein wahin khul jayega.</p>
+      <div class="jump" id="overviewPdfGrid"></div>
+    </div>
+  </div>
+  <div class="next"><b>⏱️ Next 25-min Block:</b> Checklist mein jo topics tick nahi hue, unme se sabse purana ek chuno (jaise NNFS L5), PDF kholo aur sirf uska cheat sheet revise karo.</div>
+</section>
+
+<!-- ============ DL FOUNDATIONS ============ -->
+<section class="tab-panel" id="tab-foundations" data-title="🧱 DL Foundations: NN, NLP, Attention" data-icon="🧱">
+  <div class="tab-head"><span class="ico">🧱</span><div><h2>DL Foundations: NN from Scratch, NLP, Attention, CV</h2><small>Pehle ke sessions: Vizuara NNFS, NLP guide, CampusX attention series, CV roadmap</small></div></div>
+  <div class="grid">
+    <div class="card k-purple">
+      <h3>🔢 NNFS Lecture 1: Neurons &amp; Layers</h3>
+      <ul>
+        <li>Neuron: har input × weight, sab jodo, bias add karo → output</li>
+        <li>3 inputs wala neuron → 2.3; 4 inputs → 4.8 (lecture ke examples)</li>
+        <li>3 neurons ki layer → <code>[4.8, 1.21, 2.385]</code></li>
+        <li>Loops (<code>for</code>, <code>zip</code>) se same answer, kisi bhi size ke liye</li>
+      </ul>
+      <div class="yaad">💡 <b>YAAD RAKHO:</b> "Wah! Nani-Nani Laddoo Laayi" (Why → Neuron → Neuron → Layer → Loop)</div>
+      <div class="pdfbtns"><button class="pdfbtn" data-pdf="nn_from_scratch_lecture1_summary.pdf">📄 Lecture 1 notes</button></div>
+    </div>
+    <div class="card k-pink">
+      <h3>⚡ NNFS Lecture 2: NumPy &amp; Dot Product</h3>
+      <ul>
+        <li>Vector · vector → <b>neuron</b>: <code>np.dot(w, x) + b</code></li>
+        <li>Vector · matrix → <b>layer</b>: <code>np.dot(W, x) + b</code></li>
+        <li>Matrix · matrix → <b>batch</b>: <code>np.dot(X, W.T) + b</code></li>
+        <li>Dot product = multiply karke jodo: a1b1 + a2b2 + a3b3</li>
+      </ul>
+      <div class="yaad">💡 <b>YAAD RAKHO:</b> "Naan, Lassi, Biryani" (Neuron → Layer → Batch)</div>
+      <div class="pdfbtns"><button class="pdfbtn" data-pdf="nn_from_scratch_lecture2_summary.pdf">📄 Lecture 2 notes</button></div>
+    </div>
+    <div class="card k-amber">
+      <h3>🏢 NNFS Lecture 3: Stacking Layers</h3>
+      <ul>
+        <li>4 → 3 → 3 network; W1 3×4, W2 3×3</li>
+        <li>Layer 1: <code>F1 = X·W1ᵀ + b1</code></li>
+        <li>Layer 2: <code>F2 = F1·W2ᵀ + b2</code> (input = pichhli layer ka output)</li>
+        <li>End mein Layer class ka intro (Lecture 4 series mein skip hua tha)</li>
+      </ul>
+      <div class="yaad">💡 <b>YAAD RAKHO:</b> Ground floor ka output = upar jaane ki seedhi</div>
+      <div class="pdfbtns"><button class="pdfbtn" data-pdf="nn_from_scratch_lecture3_summary.pdf">📄 Lecture 3 notes</button></div>
+    </div>
+    <div class="card k-green">
+      <h3>➕ NNFS Lecture 5: Summation &amp; Broadcasting</h3>
+      <ul>
+        <li><code>np.sum</code> poora array; <code>axis=0</code> columns, <code>axis=1</code> rows</li>
+        <li><code>keepdims=True</code> → shape (1,3) / (3,1) bachti hai</li>
+        <li>Broadcasting: chhota array "copy" hokar bade se match karta hai</li>
+        <li>Trap: row max nikaalte waqt keepdims bhool jaana. Softmax se pehle ki taiyaari</li>
+      </ul>
+      <div class="yaad">💡 <b>YAAD RAKHO:</b> "Samosa, Kachori, Bhajiya, Tikki" (Sum → Keepdims → Broadcasting → Trap)</div>
+      <div class="pdfbtns"><button class="pdfbtn" data-pdf="nn_from_scratch_lecture5_summary.pdf">📄 Lecture 5 notes</button></div>
+    </div>
+    <div class="card wide k-indigo">
+      <h3>🗣️ NLP Visual Guide: 14 stops</h3>
+      <div class="flow">
+        <span>1 What is NLP</span><i>→</i><span>2 Preprocessing</span><i>→</i><span>3 Tokenization</span><i>→</i><span>4 BoW &amp; TF-IDF</span><i>→</i><span>5 Word embeddings</span><i>→</i><span>6 RNN</span><i>→</i><span>7 LSTM / GRU</span><i>→</i><span>8 Seq2seq</span><i>→</i><span>9 Attention</span><i>→</i><span>10 Transformer</span><i>→</i><span>11 BERT / GPT / T5</span><i>→</i><span>12 Pretrain → RLHF</span><i>→</i><span>13 Using LLMs</span><i>→</i><span>14 Evaluation</span>
+      </div>
+      <div class="yaad">💡 <b>YAAD RAKHO:</b> "Saaf karo → Gino → Padho → Dhyaan do → Bolo"</div>
+      <div class="pdfbtns"><button class="pdfbtn" data-pdf="nlp_visual_guide.pdf">📄 NLP visual guide</button></div>
+    </div>
+    <div class="card k-pink">
+      <h3>👀 Self-Attention: kya hai?</h3>
+      <ul>
+        <li>Words → numbers: one-hot, BoW, embeddings</li>
+        <li>Embeddings <b>static</b> hain: "bank" ka vector har jagah same</li>
+        <li>Self-attention: static in → <b>contextual</b> out</li>
+      </ul>
+      <div class="yaad">💡 <b>YAAD RAKHO:</b> "Ginti → Matlab → Mahaul"</div>
+      <div class="pdfbtns"><button class="pdfbtn" data-pdf="self_attention_campusx_notes.pdf">📄 What is self-attention</button></div>
+    </div>
+    <div class="card k-blue">
+      <h3>🧮 Self-Attention: from scratch</h3>
+      <ul>
+        <li>Word = sentence ke words ka mix</li>
+        <li>Similarity = dot product → softmax (weights ka sum = 1) → weighted sum</li>
+        <li>Har embedding ke 3 roles: <b>Query, Key, Value</b> (Wq, Wk, Wv se)</li>
+        <li>Final: <code>softmax(QKᵀ / √dₖ) V</code></li>
+      </ul>
+      <div class="yaad">💡 <b>YAAD RAKHO:</b> "Milao → Naapo → Baanto → Jodo"</div>
+      <div class="pdfbtns"><button class="pdfbtn" data-pdf="self_attention_in_transformers_notes.pdf">📄 Self-attention with code</button></div>
+    </div>
+    <div class="card k-teal">
+      <h3>📐 Self-Attention: geometric intuition</h3>
+      <ul>
+        <li>Embeddings = space mein points / arrows</li>
+        <li>Wq, Wk, Wv = arrows ko ghumana / stretch karna</li>
+        <li>Dot product = arrows kitne same direction mein hain</li>
+        <li>Output = scaled value arrows ka parallelogram sum; "gravity" jaisa pull</li>
+      </ul>
+      <div class="yaad">💡 <b>YAAD RAKHO:</b> "Ghumao → Naapo → Baanto → Jodo → Kheencho"</div>
+      <div class="pdfbtns"><button class="pdfbtn" data-pdf="self_attention_geometric_intuition_notes.pdf">📄 Geometric intuition</button></div>
+    </div>
+    <div class="card k-orange">
+      <h3>🤔 "Self" kyun bolte hain?</h3>
+      <ul>
+        <li>Encoder-decoder: ek context vector, &gt;30 words pe fail</li>
+        <li>Luong attention: har output step ke liye naya context, α = softmax</li>
+        <li>Self-attention: wahi 3 steps (q·k → softmax → Σw·v), par ek hi sentence ke andar</li>
+        <li>Luong = inter-sequence (do sentences), Self = intra-sequence (ek hi sentence)</li>
+      </ul>
+      <div class="yaad">💡 <b>YAAD RAKHO:</b> "Formula wahi, sentence wahi → SELF"</div>
+      <div class="pdfbtns"><button class="pdfbtn" data-pdf="why_self_attention_called_self_notes.pdf">📄 Why "Self"?</button></div>
+    </div>
+    <div class="card k-red">
+      <h3>🔭 Multi-head Attention</h3>
+      <ul>
+        <li>Problem: ek sentence ke kai meanings (telescope ke 2 matlab) → ek head ek nazariya</li>
+        <li>Fix: kai self-attention heads parallel, har ek ke apne Wq, Wk, Wv</li>
+        <li>Outputs concat karo, phir Wᴼ se mix</li>
+        <li>Paper: 512-d, 8 heads × 64-d</li>
+      </ul>
+      <div class="yaad">💡 <b>YAAD RAKHO:</b> "Kaato → Dekho → Jodo → Milao"</div>
+      <div class="pdfbtns"><button class="pdfbtn" data-pdf="multi_head_attention_notes.pdf">📄 Multi-head notes</button></div>
+    </div>
+    <div class="card k-purple">
+      <h3>📍 Positional Encoding</h3>
+      <ul>
+        <li>Self-attention parallel hai → order nahi dikhta</li>
+        <li>Sirf 1, 2, 3 ginna fail: unbounded, discrete, relative distance nahi</li>
+        <li>Chahiye: bounded + continuous + periodic → sin/cos pairs, har pair ki frequency kam</li>
+        <li>Embedding mein <b>ADD</b> karo; formula 10000^(2i/d)</li>
+      </ul>
+      <div class="yaad">💡 <b>YAAD RAKHO:</b> "Gino → Ghumao → Jodo"</div>
+      <div class="pdfbtns"><button class="pdfbtn" data-pdf="positional_encoding_notes.pdf">📄 Positional encoding</button></div>
+    </div>
+    <div class="card k-amber">
+      <h3>🖼️ Computer Vision Roadmap</h3>
+      <ul>
+        <li>Image basics (pixel = R,G,B; shape N,C,H,W) → Convolution → CNN (LeNet, AlexNet, VGG)</li>
+        <li>ResNet + BatchNorm, Inception</li>
+        <li>Detection (YOLO vs Faster R-CNN), Segmentation (FCN, U-Net)</li>
+        <li>ViT, self-supervised (SimCLR, MAE). PyTorch CPU code ke saath</li>
+      </ul>
+      <div class="pdfbtns"><button class="pdfbtn" data-pdf="cv_roadmap.pdf">📄 CV roadmap</button></div>
+    </div>
+    <div class="card k-green">
+      <h3>🎮 DL Learning Game</h3>
+      <p>Tera offline 3D city game (<code>dl_learning_game.html</code>): neuron, activation, gradient descent, loss, backprop, CNN, attention, transformer levels. Ye PDF nahi hai, isliye hub mein include nahi kiya; wahi folder mein pada hai.</p>
+    </div>
+  </div>
+  <div class="next"><b>⏱️ Next 25-min Block:</b> Multi-head aur Positional encoding ke mnemonics bina dekhe likho, phir PDF ke quiz se check karo.</div>
+</section>
+
+<!-- ============ RAG ============ -->
+<section class="tab-panel" id="tab-rag" data-title="📚 RAG &amp; Chunking" data-icon="📚">
+  <div class="tab-head"><span class="ico">📚</span><div><h2>RAG &amp; Chunking</h2><small>Taj Mahal example + Vizuara Production RAG Workshop Part 1</small></div></div>
+  <div class="grid">
+    <div class="card wide k-blue">
+      <h3>🧭 RAG pipeline</h3>
+      <p><b>RAG = Retrieval-Augmented Generation</b> = LLM ko kitaab dekh ke jawab dena = <b>open-book exam</b>.</p>
+      <p style="margin-bottom:2px"><b>Indexing (offline):</b></p>
+      <div class="flow"><span>📄 Load</span><i>→</i><span>✂️ Chunk</span><i>→</i><span>🔢 Embed</span><i>→</i><span>🗄️ Store (vector DB)</span></div>
+      <p style="margin-bottom:2px"><b>Query time:</b></p>
+      <div class="flow alt"><span>❓ Query embed</span><i>→</i><span>🔎 Top-k Retrieve</span><i>→</i><span>➕ Augment (prompt + chunks)</span><i>→</i><span>💬 Generate</span></div>
+      <div class="yaad">💡 <b>YAAD RAKHO:</b> "Laao, Kato, Map, Rakh — Pooch, Dhundo, Jodo, Bolo"</div>
+    </div>
+    <div class="card k-red">
+      <h3>😵 RAG kyun chahiye?</h3>
+      <ul>
+        <li>Training ke baad LLM ki memory <b>frozen</b>: naya PDF, nayi baat usko pata nahi</li>
+        <li>Private data (tera Taj Mahal page) model ne dekha hi nahi</li>
+        <li>Na pata ho to <b>hallucination</b>: "Taj Mahal 1947 mein bana" 🙅</li>
+        <li>Poori badi PDF har baar bhejna = tokens aur cost ka waste</li>
+      </ul>
+    </div>
+    <div class="card k-amber">
+      <h3>🏛️ Taj Mahal analogy</h3>
+      <ul>
+        <li>Kitaab = ek asli Taj Mahal page (History, Construction, Material, UNESCO, Visiting)</li>
+        <li>Page ko sections/chunks mein kaato</li>
+        <li>Sawal aaya → sabse relevant chunk dhundo</li>
+        <li>LLM ko sirf wo chunk + sawal do → jawab page ke facts se, citation ke saath</li>
+      </ul>
+      <div class="pdfbtns"><button class="pdfbtn" data-pdf="rag_taj_mahal_slideshow.pdf">📄 Taj Mahal slideshow (10 slides)</button></div>
+    </div>
+    <div class="card k-green">
+      <h3>📥 Ingest &amp; EDA (workshop)</h3>
+      <ul>
+        <li>PDF padhna: PyMuPDF, OCR, Docling</li>
+        <li>Har page: chars, words, sentences, tokens ≈ chars/4</li>
+        <li>Workshop ka 1208-page nutrition book: avg ~287 tokens/page</li>
+        <li>Pehle page tokens gino, phir embedding model / chunk size chuno</li>
+      </ul>
+      <div class="codeblock"><button class="copybtn">Copy</button><pre><code>import fitz  # PyMuPDF
+doc = fitz.open(pdf_path)
+for page in doc:
+    text = page.get_text()
+    tokens_approx = len(text) / 4   # 1 token ~ 4 chars</code></pre></div>
+    </div>
+    <div class="card wide k-purple">
+      <h3>✂️ Chunking strategies</h3>
+      <p>Quality ~ retrieved chunks ki quality. PDF → chunks → sirf top-k (usually 1–10) LLM ke paas jaate hain.</p>
+      <table>
+        <tr><th>Strategy</th><th>Kaise kaatta hai</th><th>Plus</th><th>Minus</th></tr>
+        <tr><td><b>Fixed-size</b> (+ overlap)</td><td>Har chunk same size (jaise 200 words), thoda overlap</td><td>Simple, predictable</td><td>Section beech se kat sakta hai</td></tr>
+        <tr><td><b>Semantic</b></td><td>Sentence embeddings; cosine &gt; threshold (code mein 0.75) tab tak jodo</td><td>Idea ek chunk mein; messy transcripts ke liye best</td><td>Mehnga (har sentence embed), size inconsistent</td></tr>
+        <tr><td><b>Structural</b></td><td>Headings / sections / chapters pe kaato, metadata saath</td><td>Sabse intuitive</td><td>Ek section bahut lamba ho to bada chunk</td></tr>
+        <tr><td><b>Recursive</b> (+ overlap)</td><td>Pehle bade separators (paragraph), phir chhote (sentence, word)</td><td>Size control + structure</td><td>Tuning chahiye</td></tr>
+        <tr><td><b>LLM-based</b></td><td>LLM se chunks banwao</td><td>Smart boundaries</td><td>Cost / slow</td></tr>
+      </table>
+      <div class="codeblock"><button class="copybtn">Copy</button><pre><code>def fixed_chunks(text, size=8, overlap=3):
+    step = max(1, size - overlap)
+    words = text.split()
+    return [" ".join(words[i:i+size]) for i in range(0, len(words), step)]</code></pre></div>
+      <div class="yaad">💡 Structural + semantic combine kar sakte ho: pehle heading pe kaato, phir andar semantic.</div>
+    </div>
+    <div class="card k-teal">
+      <h3>🔢 Embeddings &amp; vector search</h3>
+      <ul>
+        <li>Embedding = text ka meaning vector (similar meaning → vectors paas)</li>
+        <li>Vector DB: <b>FAISS</b>, <b>Chroma</b></li>
+        <li>Query vector se sabse similar top-k chunks nikaalo (cosine similarity)</li>
+        <li>Similarity ka use chunking mein bhi: semantic chunking</li>
+      </ul>
+    </div>
+    <div class="card k-pink">
+      <h3>🧾 Prompt: PICFATD</h3>
+      <ul>
+        <li>Workshop ka prompt framework: <b>P</b>ersona, <b>I</b>nstruction, <b>C</b>ontext ... (7 parts)</li>
+        <li>Retrieve kiye chunks prompt ke "Context" part mein jaate hain</li>
+        <li>Grounded jawab = kis document/page se aaya, ye batana</li>
+      </ul>
+      <div class="pdfbtns"><button class="pdfbtn" data-pdf="rag_workshop_part1_notes.pdf">📄 RAG Workshop Part 1 notes (16 pages)</button></div>
+    </div>
+  </div>
+  <div class="next"><b>⏱️ Next 25-min Block:</b> Apni ek chhoti .txt file lo aur upar wala <code>fixed_chunks</code> chalao; size aur overlap badal ke dekho chunks kaise badalte hain.</div>
+</section>
+
+<!-- ============ STT ============ -->
+<section class="tab-panel" id="tab-stt" data-title="🎙️ STT, Mel &amp; Whisper" data-icon="🎙️">
+  <div class="tab-head"><span class="ico">🎙️</span><div><h2>STT, Mel &amp; Whisper</h2><small>"hello" bolne se keyboard tak</small></div></div>
+  <div class="grid">
+    <div class="card wide k-teal">
+      <h3>🌊 Awaaz se numbers tak</h3>
+      <div class="flow"><span>🗣️ Bolna</span><i>→</i><span>💨 Pressure wave</span><i>→</i><span>🎤 Mic (diaphragm)</span><i>→</i><span>📈 Waveform</span><i>→</i><span>🔵 Sampling</span><i>→</i><span>🔢 Numbers</span><i>→</i><span>🪟 Frames</span><i>→</i><span>🤖 ASR model</span></div>
+      <ul>
+        <li>Vocal cords kampte hain → hawa mein compression / rarefaction</li>
+        <li>Mic ka diaphragm hilta hai → amplitude vs time = raw waveform</li>
+        <li><b>Sampling</b>: continuous wave → dots. Typical ASR = <b>16,000 samples/sec (16 kHz)</b></li>
+        <li>Frames: <b>25 ms window, 10 ms hop</b></li>
+        <li>TTS = ulta kaam (text → awaaz); STT = awaaz → text</li>
+      </ul>
+      <div class="pdfbtns"><button class="pdfbtn" data-pdf="stt_waveform_slides.pdf">📄 STT waveform slides (7)</button></div>
+    </div>
+    <div class="card k-pink">
+      <h3>📸 Mel / Log-Mel / MFCC</h3>
+      <ul>
+        <li>Har frame pe <b>FFT</b> → frequencies</li>
+        <li><b>Mel filterbank</b>: triangles, Hz → kaan jaisi scale (neeche patle, upar chaude triangles)</li>
+        <li>mel = 2595 · log10(1 + f/700)</li>
+        <li><b>Log / dB</b> → energy compress → log-mel spectrogram = "awaaz ki photo"</li>
+        <li><b>Whisper</b>: 80 mel bins, 16 kHz, 25 ms / 10 ms</li>
+        <li><b>MFCC</b> = log-mel pe DCT lagakar chhote compact coefficients</li>
+      </ul>
+      <div class="pdfbtns">
+        <button class="pdfbtn" data-pdf="mel_spectrogram_slides.pdf">📄 Mel slides (6)</button>
+        <button class="pdfbtn" data-pdf="mel_spectrogram_shapes.pdf">📄 Mel shapes (1)</button>
+      </div>
+    </div>
+    <div class="card k-purple">
+      <h3>🤫 Whisper architecture</h3>
+      <div class="flow"><span>Audio</span><i>→</i><span>Log-mel (80)</span><i>→</i><span>Conv1D stem, stride 2</span><i>→</i><span>Encoder</span><i>→</i><span>Decoder</span><i>→</i><span>⌨️ Text</span></div>
+      <ul>
+        <li>Stem = <b>Conv1D</b> jo time axis pe slide karta hai (image wala 2D conv nahi)</li>
+        <li>Stride 2 → time steps aadhe ho jaate hain</li>
+        <li>Encoder audio features samajhta hai; decoder ek-ek token text likhta hai</li>
+        <li>Dono Transformer blocks hain</li>
+      </ul>
+    </div>
+    <div class="card k-amber">
+      <h3>🕰️ Pre-Transformer ASR history</h3>
+      <div class="flow alt"><span>HMM-GMM</span><i>→</i><span>DNN</span><i>→</i><span>RNN / LSTM + CTC</span><i>→</i><span>LAS (Listen, Attend, Spell)</span><i>→</i><span>Transformer / Whisper</span></div>
+      <ul>
+        <li><b>HMM-GMM</b>: classic pipeline, alag-alag parts (acoustic + language model)</li>
+        <li><b>DNN</b>: neural nets ne acoustic scores better kiye</li>
+        <li><b>RNN/LSTM + CTC</b>: sequence ko sequence se align karna seekha</li>
+        <li><b>LAS</b>: attention wala encoder-decoder</li>
+        <li>Transformer jeeta kyunki parallel training + long-range attention</li>
+      </ul>
+    </div>
+    <div class="card wide k-green">
+      <h3>🤖 Android native STT APIs</h3>
+      <table>
+        <tr><th>API</th><th>Kab se</th><th>Kaam</th></tr>
+        <tr><td><code>SpeechRecognizer</code></td><td>API 8</td><td>Recognition service se connect karke results callback mein</td></tr>
+        <tr><td><code>RecognizerIntent</code></td><td>API 3</td><td>Voice input UI / intent extras (language, prompt...)</td></tr>
+        <tr><td><code>EXTRA_PREFER_OFFLINE</code></td><td>API 23</td><td>Offline recognition prefer karne ka hint</td></tr>
+        <tr><td><code>createOnDeviceSpeechRecognizer()</code></td><td>API 31</td><td>Device pe hi recognition</td></tr>
+        <tr><td><code>checkRecognitionSupport()</code>, <code>triggerModelDownload()</code></td><td>API 33</td><td>Kaunsi languages supported / on-device, aur language model download</td></tr>
+        <tr><td><code>&lt;queries&gt;</code> for <code>RecognitionService</code></td><td>API 30+</td><td>Package visibility: app ko recognition service dikhe</td></tr>
+      </table>
+      <ul>
+        <li>NNAPI deprecated hai → on-device ML ke liye dusre runtimes (jaise LiteRT / TFLite delegates) dekho</li>
+      </ul>
+      <div class="codeblock"><button class="copybtn">Copy</button><pre><code>&lt;queries&gt;
+    &lt;intent&gt;
+        &lt;action android:name="android.speech.RecognitionService" /&gt;
+    &lt;/intent&gt;
+&lt;/queries&gt;
+
+// API 31+: on-device recognizer
+val sr = SpeechRecognizer.createOnDeviceSpeechRecognizer(context)
+val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+    putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,
+             RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+    putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
+}
+sr.startListening(intent)</code></pre></div>
+    </div>
+  </div>
+  <div class="next"><b>⏱️ Next 25-min Block:</b> Ek chhota Android button banao jo <code>createOnDeviceSpeechRecognizer</code> se "hello" sune aur text dikhaye (asli phone pe test karo).</div>
+</section>
+
+<!-- ============ FOURIER ============ -->
+<section class="tab-panel" id="tab-fourier" data-title="🌊 Fourier Transform &amp; Image Freq" data-icon="🌊">
+  <div class="tab-head"><span class="ico">🌊</span><div><h2>Fourier Transform &amp; Image Frequency</h2><small>Leher ko todo, frequencies tolo, wapas jodo</small></div></div>
+  <div class="grid">
+    <div class="card k-amber">
+      <h3>1️⃣ Leher, Cycle, Hertz</h3>
+      <ul>
+        <li><b>Amplitude vs time</b>: time = kab, amplitude = kitna uncha</li>
+        <li><b>Cycle</b> = 0 → upar → 0 → neeche → 0. "0 se 0" sirf aadhi cycle</li>
+        <li><b>Frequency (Hz)</b> = 1 second mein kitni cycles</li>
+        <li>⚠️ <b>60 Hz = 60 cycles/sec</b> (6 nahi!)</li>
+        <li>Zyada Hz = patli / teekhi awaaz</li>
+      </ul>
+    </div>
+    <div class="card k-pink">
+      <h3>2️⃣ Sin / Cos / Phase</h3>
+      <ul>
+        <li>Sine wave: <code>sin(2π f t)</code>, f = frequency</li>
+        <li>Cosine = same wave, bas thoda aage/peeche shifted</li>
+        <li><b>Phase</b> = wave kahan se shuru hui (shift)</li>
+        <li>"hello" = kai tones (frequencies) ka mix</li>
+      </ul>
+    </div>
+    <div class="card k-purple">
+      <h3>3️⃣ Milao: multiply + integrate</h3>
+      <ul>
+        <li>Fourier = <b>matching game</b>: signal ko har test wave (0, 1, 2 ... Hz) se milao</li>
+        <li>Signal × test wave, phir poore time pe jodo (integrate) = <b>score</b></li>
+        <li>Match hua → bada score; match nahi → plus/minus cancel → score ≈ 0</li>
+      </ul>
+    </div>
+    <div class="card k-blue">
+      <h3>4️⃣ Sweep spectrum + 5️⃣ Inverse</h3>
+      <ul>
+        <li>Saari test frequencies pe sweep → har frequency ka score = <b>spectrum</b></li>
+        <li>Peaks = signal mein kaunsi frequencies kitni hain</li>
+        <li><b>Inverse FT</b>: scores se waves wapas jodo → original signal</li>
+        <li>Time domain ⇄ Frequency domain</li>
+      </ul>
+      <div class="yaad">💡 <b>YAAD RAKHO:</b> "Leher, Cycle, Hertz — Milao, Sweep, Jodo"</div>
+    </div>
+    <div class="card wide k-green">
+      <h3>🌍 Real-life uses</h3>
+      <table>
+        <tr><th>Jagah</th><th>Frequency domain mein kya hota hai</th></tr>
+        <tr><td>🎵 EQ</td><td>Kuch frequencies ka score badhao/ghatao (bass ~60–250 Hz, treble ~4k+ Hz)</td></tr>
+        <tr><td>🔇 Noise reduction</td><td>Noise wali fixed frequencies pehchaano aur dabao</td></tr>
+        <tr><td>🎶 Shazam</td><td>Spectrogram peaks ka fingerprint → database match</td></tr>
+        <tr><td>🖼️ JPEG</td><td>8×8 blocks pe <b>DCT</b> (Fourier ka cousin) → chhote high-freq scores hatao → file chhoti</td></tr>
+        <tr><td>📷 Blur detection</td><td>High-freq energy kam = blur</td></tr>
+        <tr><td>🏥 MRI</td><td>Machine frequency data (<b>k-space</b>) record karti hai; <b>Inverse FT</b> se image</td></tr>
+        <tr><td>⚙️ Vibration</td><td>Motor ke FFT mein <b>naya peak</b> = nayi kharabi (predictive maintenance)</td></tr>
+        <tr><td>📡 WiFi / 4G / 5G</td><td>OFDM: sender Inverse FFT, receiver FFT</td></tr>
+        <tr><td>🤖 STT</td><td>Har 25 ms frame pe FFT → mel spectrogram</td></tr>
+      </table>
+      <div class="yaad">💡 <b>YAAD RAKHO:</b> "Todo, Tolo, Chhaano, Jodo"</div>
+    </div>
+    <div class="card k-indigo">
+      <h3>🖼️ Image frequency vs histogram</h3>
+      <ul>
+        <li>Image frequency = space ke saath intensity kitni tezi se badalti hai</li>
+        <li>Low freq = smooth (aasmaan, deewar); high freq = edges, details (baal, text)</li>
+        <li><b>Histogram</b> = kaunsi brightness kitni baar aayi (count), <b>frequency nahi</b></li>
+        <li>Histogram se pata nahi chalta pixels kahan hain; FT batata hai pattern kitni tezi se repeat hota hai</li>
+      </ul>
+    </div>
+    <div class="card k-teal">
+      <h3>📏 1D vs 2D FT</h3>
+      <ul>
+        <li><b>1D FT</b>: audio jaisa signal, time ke saath → frequency spectrum (line)</li>
+        <li><b>2D FT</b>: image, do directions (x, y) mein → 2D frequency map</li>
+        <li>2D mein center = low frequencies, bahar = high frequencies (details)</li>
+      </ul>
+    </div>
+    <div class="card wide k-orange">
+      <h3>📝 7 Practice Questions (pehle khud try karo!)</h3>
+      <details class="qa"><summary>1. Ek wave 1 second mein 5 poori cycles karti hai. Frequency? 10 cycles kare to awaaz patli ya moti?</summary><p>✅ 5 Hz. 10 cycles/sec = higher frequency = patli/teekhi awaaz.</p></details>
+      <details class="qa"><summary>2. Jo test wave signal se match nahi karti, uska score ≈ 0 kyun?</summary><p>✅ Signal aur test wave kabhi same direction mein, kabhi opposite: plus aur minus ek doosre ko cancel kar dete hain.</p></details>
+      <details class="qa"><summary>3. "0 se wapas 0" aadhi cycle kyun hai, poori kyun nahi?</summary><p>✅ Poori cycle = 0 → upar → 0 → neeche → 0. "0 se 0" sirf upar wala hissa hai.</p></details>
+      <details class="qa"><summary>4. Gaane mein bass kam aur awaaz saaf karni hai: kaunsa tool, aur wo kya karta hai?</summary><p>✅ EQ: low frequency (bass) ka score ghata deta hai, baaki rakhta hai.</p></details>
+      <details class="qa"><summary>5. JPEG file chhoti kaise hoti hai bina photo zyada kharab kiye?</summary><p>✅ DCT se high-frequency (chhoti details) ke chhote scores hata deta hai; aankh notice nahi karti.</p></details>
+      <details class="qa"><summary>6. MRI seedha photo kyun nahi leti? Fourier kya karta hai?</summary><p>✅ MRI frequency data (k-space) record karti hai; Inverse Fourier Transform usse image banata hai.</p></details>
+      <details class="qa"><summary>7. Motor ke vibration spectrum mein achanak naya peak: matlab?</summary><p>✅ Koi nayi kharabi (jaise bearing damage ya imbalance): tootne se pehle check karo.</p></details>
+      <div class="pdfbtns">
+        <button class="pdfbtn" data-pdf="fourier_real_life_notes.pdf">📄 Fourier real-life notes (4)</button>
+        <button class="pdfbtn" data-pdf="fourier_transform_slides.pdf">📄 Fourier slides (12)</button>
+      </div>
+    </div>
+  </div>
+  <div class="next"><b>⏱️ Next 25-min Block:</b> 7 practice questions bina answer dekhe likho, phir <code>details</code> khol ke check karo aur checklist mein FT tick karo.</div>
+</section>
+
+<!-- ============ CONVOLUTION ============ -->
+<section class="tab-panel" id="tab-conv" data-title="🔲 Convolution &amp; Polynomials" data-icon="🔲">
+  <div class="tab-head"><span class="ico">🔲</span><div><h2>Convolution &amp; Polynomials</h2><small>Kernel slide, multiply, sum</small></div></div>
+  <div class="grid">
+    <div class="card k-orange">
+      <h3>🔲 Basics</h3>
+      <ul>
+        <li><b>Kernel (filter)</b> = chhota weights ka window (jaise 2×2 ya 3×3)</li>
+        <li>Kernel input pe <b>slide</b> karta hai; har position pe: overlap wale numbers ko multiply karo, phir <b>sum</b></li>
+        <li>⚠️ Convolution = "ek number se multiply" <b>nahi</b>; ye multiply-and-sum hai, sliding ke saath</li>
+        <li>Saari positions ke results = <b>feature map</b></li>
+      </ul>
+    </div>
+    <div class="card k-blue">
+      <h3>🚶 Stride &amp; Padding</h3>
+      <ul>
+        <li><b>Stride</b> = kernel har baar kitne step kood-ta hai (stride 2 → output chhota)</li>
+        <li><b>Padding</b> = input ke kinare pe zeros lagana, taaki edges bhi cover hon / size same rahe</li>
+        <li>Whisper mein bhi Conv1D stride 2 use hota hai (time aadha)</li>
+      </ul>
+    </div>
+    <div class="card k-pink">
+      <h3>🪟 2×2 window example</h3>
+      <div class="codeblock"><button class="copybtn">Copy</button><pre><code>Input 3x3          Kernel 2x2
+1 2 3              1 0
+4 5 6              0 1
+7 8 9
+
+Top-left:  1*1 + 2*0 + 4*0 + 5*1 = 6
+Top-right: 2*1 + 3*0 + 5*0 + 6*1 = 8
+Bot-left:  4*1 + 5*0 + 7*0 + 8*1 = 12
+Bot-right: 5*1 + 6*0 + 8*0 + 9*1 = 14
+
+Feature map (stride 1):
+6   8
+12  14</code></pre></div>
+      <p style="font-size:.85rem;color:var(--muted)">Illustrative example: har window mein multiply-and-sum.</p>
+    </div>
+    <div class="card k-purple">
+      <h3>🧮 Polynomial multiply = convolution</h3>
+      <p>(A + Bx + Cx²) × (X + Yx + Zx²) ke coefficients = [A, B, C] aur [X, Y, Z] ka convolution:</p>
+      <div class="codeblock"><button class="copybtn">Copy</button><pre><code>[A, B, C] * [X, Y, Z] =
+[ AX,
+  AY + BX,
+  AZ + BY + CX,
+  BZ + CY,
+  CZ ]
+
+# numpy check
+import numpy as np
+np.convolve([1, 2, 3], [4, 5, 6])   # [ 4 13 28 27 18 ]</code></pre></div>
+      <p>Intuition: "har insaan ne ek doosre se baat ki": pehli list ka har element doosri list ke har element se multiply hota hai, aur same power wale terms jodte hain.</p>
+    </div>
+    <div class="card k-green">
+      <h3>🔁 Convolution theorem</h3>
+      <ul>
+        <li>Time/space domain mein convolution = frequency domain mein simple multiply</li>
+        <li>Isliye FFT se bade convolutions fast ho jaate hain</li>
+        <li>Fourier aur convolution ka direct link yahi hai</li>
+      </ul>
+    </div>
+    <div class="card k-amber">
+      <h3>🌍 Real-life uses</h3>
+      <ul>
+        <li>Images: blur, sharpen, edge detection (CNN ke filters)</li>
+        <li>Audio: reverb / echo effects</li>
+        <li>Whisper ka Conv1D stem</li>
+        <li>Polynomial / signal processing, probability (do random variables ka sum)</li>
+      </ul>
+      <div class="pdfbtns"><button class="pdfbtn" data-pdf="cv_roadmap.pdf">📄 CV roadmap (convolution section)</button></div>
+    </div>
+  </div>
+  <div class="next"><b>⏱️ Next 25-min Block:</b> Upar wala 2×2 example khud kagaz pe karo, phir <code>np.convolve([1,2,3],[4,5,6])</code> chala ke polynomial answer se match karo.</div>
+</section>
+
+<!-- ============ AGENTS ============ -->
+<section class="tab-panel" id="tab-agents" data-title="🏭 AI Agents, Software Factory &amp; LangGraph" data-icon="🏭">
+  <div class="tab-head"><span class="ico">🏭</span><div><h2>AI Agents, Software Factory &amp; LangGraph</h2><small>Naya context (10 Dec ke baad)</small></div></div>
+  <div class="grid">
+    <div class="card k-indigo">
+      <h3>🏭 Software Factory</h3>
+      <ul>
+        <li>Multi-agent <b>SDLC assembly line</b>: har agent ek role (PM, architect, coder, tester, reviewer)</li>
+        <li>Requirement andar → agents ek doosre ko kaam pass karte hain → code / docs bahar</li>
+        <li>Examples: <b>MetaGPT</b>, <b>ChatDev</b>, <b>Factory.ai Droids</b></li>
+      </ul>
+      <div class="flow"><span>📋 Requirement</span><i>→</i><span>🧑‍💼 PM agent</span><i>→</i><span>🏗️ Architect</span><i>→</i><span>👨‍💻 Coder</span><i>→</i><span>🧪 Tester</span><i>→</i><span>✅ Reviewer</span></div>
+    </div>
+    <div class="card k-purple">
+      <h3>🕸️ LangGraph</h3>
+      <ul>
+        <li><b>State</b>: shared data jo har step update karta hai</li>
+        <li><b>Nodes</b>: kaam karne wale steps (LLM call, tool, function)</li>
+        <li><b>Edges</b>: ek node se doosre ka raasta</li>
+        <li><b>Conditional edges</b>: state dekh ke decide, aage kahan jaana hai</li>
+        <li><b>Cycles</b>: loop (agent → tool → agent) jab tak kaam na ho</li>
+        <li><b>Checkpointer</b>: state save, resume / time-travel</li>
+        <li><b>Interrupt</b>: beech mein ruk ke human approval lena</li>
+        <li><b>Multi-agent</b>: kai agents ek graph mein</li>
+      </ul>
+      <div class="codeblock"><button class="copybtn">Copy</button><pre><code>from langgraph.graph import StateGraph, START, END
+from typing import TypedDict
+
+class State(TypedDict):
+    task: str
+    code: str
+    ok: bool
+
+def coder(s):  return {"code": "..."}
+def tester(s): return {"ok": True}
+def route(s):  return "done" if s["ok"] else "coder"
+
+g = StateGraph(State)
+g.add_node("coder", coder)
+g.add_node("tester", tester)
+g.add_edge(START, "coder")
+g.add_edge("coder", "tester")
+g.add_conditional_edges("tester", route, {"coder": "coder", "done": END})
+app = g.compile()</code></pre></div>
+    </div>
+    <div class="card wide k-blue">
+      <h3>🔎 Coding harness mein RAG kahan?</h3>
+      <table>
+        <tr><th>Cheez</th><th>Kaise context dhoondta hai</th></tr>
+        <tr><td><b>Claude Code</b></td><td>Agentic <b>grep / search</b>: zaroorat pe files search karta hai, vector DB nahi</td></tr>
+        <tr><td><b>Cursor</b></td><td>Codebase ka <b>embeddings index</b> banata hai (semantic search)</td></tr>
+        <tr><td><b>Context7</b></td><td>Latest library <b>docs</b> laata hai</td></tr>
+        <tr><td><b>CLAUDE.md</b></td><td>Project <b>memory</b> / rules file</td></tr>
+        <tr><td><b>MCP</b></td><td>Bahar ke tools / data sources se connect karne ka standard</td></tr>
+      </table>
+    </div>
+    <div class="card wide k-amber">
+      <h3>🧰 Coding Agent Harness study PDFs</h3>
+      <p>Box pe tere harness notes mile (10–11 Dec): harness = tools + context + guardrails ke around agent loop.</p>
+      <div class="pdfbtns">
+        <button class="pdfbtn" data-pdf="harness-engineering-hinglish.pdf">📄 Harness Engineering paper notes (62)</button>
+        <button class="pdfbtn" data-pdf="coding-agent-harness-notes-hinglish.pdf">📄 Design Your Own Harness video notes (43)</button>
+        <button class="pdfbtn" data-pdf="coding-agent-harness-study-notes.pdf">📄 Build a Harness workshop notes (15)</button>
+      </div>
+    </div>
+  </div>
+  <div class="next"><b>⏱️ Next 25-min Block:</b> LangGraph install karke upar wala coder → tester loop chalao; <code>ok</code> ko False karke dekho cycle chalta hai ya nahi.</div>
+</section>
+
+<!-- ============ SANDBOX ============ -->
+<section class="tab-panel" id="tab-sandbox" data-title="📦 Sandboxes, Android Internals &amp; Emulators" data-icon="📦">
+  <div class="tab-head"><span class="ico">📦</span><div><h2>Sandboxes, Android Internals &amp; Emulators</h2><small>Agent sandbox + Android app sandbox + emulators + AOSP</small></div></div>
+  <div class="grid">
+    <div class="card k-red">
+      <h3>🔌 AI Agent ↔ Sandbox</h3>
+      <div class="flow"><span>🤖 Agent tool call</span><i>→</i><span>🧰 Harness</span><i>→</i><span>🔗 SDK / MCP / docker exec</span><i>→</i><span>📦 Sandbox</span></div>
+      <ul>
+        <li>Platforms: <b>E2B</b>, <b>Daytona</b>, <b>Modal</b></li>
+        <li>Isolation tech: <b>Firecracker</b> (microVM), <b>gVisor</b>, <b>Seatbelt</b> (macOS) / <b>bubblewrap</b> (Linux)</li>
+      </ul>
+      <b>🛡️ Safety checklist</b>
+      <ul>
+        <li>☐ Network access limit / allowlist</li>
+        <li>☐ Secrets sandbox ke andar mat rakho</li>
+        <li>☐ CPU / memory / time limits</li>
+        <li>☐ Filesystem read-only jahan ho sake</li>
+        <li>☐ Har command log karo, destructive commands pe approval</li>
+      </ul>
+    </div>
+    <div class="card k-green">
+      <h3>📱 Android App Sandbox</h3>
+      <ul>
+        <li>Har app ka apna <b>UID</b> (Linux user jaisa)</li>
+        <li><b>Zygote</b> process fork hota hai, phir app ka UID set (<code>setuid</code>)</li>
+        <li><b>seccomp</b> filter: kaunse syscalls allowed</li>
+        <li><b>SELinux</b> <code>untrusted_app</code> domain + per-app categories</li>
+        <li>Private <code>/data/data/&lt;package&gt;</code></li>
+        <li>Permission → group mapping (jaise INTERNET → <code>inet</code> group)</li>
+        <li><b>Binder</b> calls pe UID checks</li>
+        <li>Scoped storage; <code>isolatedProcess</code> (bina permissions wala process)</li>
+      </ul>
+    </div>
+    <div class="card k-blue">
+      <h3>🖥️ Lightweight Emulators</h3>
+      <ul>
+        <li>Slim <b>ARM64 AVD</b> bina Play Store image</li>
+        <li><b>Real phone + wireless adb</b> (sabse halka, Mac pe kuch load nahi)</li>
+        <li>Genymotion, Redroid (container), Cuttlefish</li>
+        <li>BlueStacks avoid (heavy, gaming ke liye)</li>
+      </ul>
+      <b>⚡ Speed-ups</b>
+      <ul>
+        <li>ARM64 image (Apple Silicon pe native)</li>
+        <li><code>-gpu host</code>, Quick Boot / snapshots</li>
+        <li><code>hw.cpu.ncore</code> badhao</li>
+        <li><code>emulator -accel-check</code> se acceleration check</li>
+      </ul>
+      <div class="codeblock"><button class="copybtn">Copy</button><pre><code>emulator -accel-check
+emulator -avd MySlimAvd -gpu host
+adb shell settings put global window_animation_scale 0
+adb shell settings put global transition_animation_scale 0
+adb shell settings put global animator_duration_scale 0
+adb pair &lt;phone-ip&gt;:&lt;port&gt;      # wireless adb (Android 11+)
+adb connect &lt;phone-ip&gt;:&lt;port&gt;</code></pre></div>
+    </div>
+    <div class="card k-amber">
+      <h3>📖 AOSP: open source ya nahi?</h3>
+      <ul>
+        <li>✅ AOSP core open source: <b>Apache 2.0</b>; kernel <b>GPLv2</b></li>
+        <li>❌ Closed: <b>GMS</b> (Play Services), OEM skins, vendor blobs</li>
+        <li>2025: development internal, saal mein do baar public source drops</li>
+        <li>Padhne ke liye: <a href="https://cs.android.com" target="_blank" rel="noopener">cs.android.com</a>, source.android.com</li>
+        <li>Start: <code>ZygoteInit</code> aur <code>ActivityThread.main</code></li>
+      </ul>
+    </div>
+  </div>
+  <div class="next"><b>⏱️ Next 25-min Block:</b> cs.android.com pe <code>ZygoteInit</code> kholo aur dekho fork ke baad UID / SELinux kahan set hota hai; 3 points note karo.</div>
+</section>
+
+<!-- ============ PDF LIBRARY ============ -->
+<section class="tab-panel" id="tab-pdfs" data-title="🗂️ All PDFs Library" data-icon="🗂️">
+  <div class="tab-head"><span class="ico">🗂️</span><div><h2>All PDFs Library</h2><small>Left se PDF chuno, yahin padho. Agar preview na dikhe to "Open in New Tab" dabao.</small></div></div>
+  <div class="lib">
+    <div class="lib-side" id="libSide"></div>
+    <div class="lib-view">
+      <div class="viewer-bar">
+        <span class="vt" id="viewerTitle">PDF chuno 👈</span>
+        <a id="openNew" href="#" target="_blank" rel="noopener">↗️ Open in New Tab</a>
+        <a id="downloadPdf" href="#" download>⬇️ Download</a>
+      </div>
+      <iframe id="pdfFrame" title="PDF viewer"></iframe>
+      <div class="lib-note">Tip: Safari/Chrome mein local <code>file://</code> PDF iframe kabhi-kabhi blank dikh sakta hai. Tab "Open in New Tab" ya "Download" use karo. Sab PDFs <code>pdfs/</code> folder mein hain, index.html ke saath.</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>Made for Praveen · DL &amp; AI weekend study hub · offline ✅ · Progress isi browser mein save hota hai</footer>
+
+<script>
+const PDFS = [
+  {f:"nn_from_scratch_lecture1_summary.pdf", t:"NNFS Lecture 1: Neurons & Layers", p:10, s:"136K", g:"DL", c:"#7c3aed", n:"Neuron, layer aur loops from scratch."},
+  {f:"nn_from_scratch_lecture2_summary.pdf", t:"NNFS Lecture 2: NumPy & Dot Product", p:12, s:"156K", g:"DL", c:"#7c3aed", n:"Ek np.dot: neuron, layer, batch."},
+  {f:"nn_from_scratch_lecture3_summary.pdf", t:"NNFS Lecture 3: Stacking Layers", p:11, s:"152K", g:"DL", c:"#7c3aed", n:"2-layer network ka forward pass."},
+  {f:"nn_from_scratch_lecture5_summary.pdf", t:"NNFS Lecture 5: Summation & Broadcasting", p:11, s:"156K", g:"DL", c:"#7c3aed", n:"np.sum, axis, keepdims, broadcasting."},
+  {f:"nlp_visual_guide.pdf", t:"NLP Visual Guide (14 stops)", p:17, s:"292K", g:"NLP", c:"#ec4899", n:"Text cleaning se BERT/GPT/RLHF tak."},
+  {f:"self_attention_campusx_notes.pdf", t:"What is Self-Attention?", p:13, s:"216K", g:"NLP", c:"#ec4899", n:"Static se contextual embeddings."},
+  {f:"self_attention_in_transformers_notes.pdf", t:"Self-Attention in Transformers (code)", p:16, s:"268K", g:"NLP", c:"#ec4899", n:"Mix, dot, softmax, Q/K/V."},
+  {f:"self_attention_geometric_intuition_notes.pdf", t:"Self-Attention Geometric Intuition", p:13, s:"616K", g:"NLP", c:"#ec4899", n:"Arrows, angles, parallelogram."},
+  {f:"why_self_attention_called_self_notes.pdf", t:"Why is Self-Attention called Self?", p:13, s:"800K", g:"NLP", c:"#ec4899", n:"Luong attention vs self-attention."},
+  {f:"multi_head_attention_notes.pdf", t:"Multi-head Attention", p:14, s:"624K", g:"NLP", c:"#ec4899", n:"Split heads, concat, W-O mix."},
+  {f:"positional_encoding_notes.pdf", t:"Positional Encoding", p:15, s:"792K", g:"NLP", c:"#ec4899", n:"Sin/cos position waves add karna."},
+  {f:"cv_roadmap.pdf", t:"Computer Vision Roadmap", p:13, s:"1.8M", g:"CV", c:"#f97316", n:"Pixels se CNN, detection, ViT tak."},
+  {f:"rag_taj_mahal_slideshow.pdf", t:"RAG ka safar: Taj Mahal slideshow", p:10, s:"100K", g:"RAG", c:"#0ea5e9", n:"Taj Mahal page se jawab tak."},
+  {f:"rag_workshop_part1_notes.pdf", t:"Production RAG Workshop Part 1", p:16, s:"956K", g:"RAG", c:"#0ea5e9", n:"Ingest, EDA, chunking strategies."},
+  {f:"stt_waveform_slides.pdf", t:"STT: Awaaz se numbers tak", p:7, s:"152K", g:"STT", c:"#14b8a6", n:"'hello' ka safar: wave, mic, sampling."},
+  {f:"mel_spectrogram_slides.pdf", t:"Mel Spectrogram slides", p:6, s:"164K", g:"STT", c:"#14b8a6", n:"Frames, FFT, mel filterbank, log."},
+  {f:"mel_spectrogram_shapes.pdf", t:"Mel Spectrogram: shapes", p:1, s:"132K", g:"STT", c:"#14b8a6", n:"Har triangle ka weighted sum = ek mel value."},
+  {f:"fourier_real_life_notes.pdf", t:"Fourier: Real Life notes", p:4, s:"236K", g:"FT", c:"#f59e0b", n:"EQ, JPEG, MRI, vibration + 7 practice Qs."},
+  {f:"fourier_transform_slides.pdf", t:"Fourier Transform slides", p:12, s:"188K", g:"FT", c:"#f59e0b", n:"Zero se samajh + practice Q&A."},
+  {f:"harness-engineering-hinglish.pdf", t:"Harness Engineering (paper notes)", p:62, s:"896K", g:"AGENT", c:"#6366f1", n:"Coding agents ka anatomy, 11 systems."},
+  {f:"coding-agent-harness-notes-hinglish.pdf", t:"Design Your Own Coding Agent Harness", p:43, s:"3.0M", g:"AGENT", c:"#6366f1", n:"Video notes: agent loop, compaction, evals."},
+  {f:"coding-agent-harness-study-notes.pdf", t:"Build a Coding Agent Harness (workshop)", p:15, s:"4.0M", g:"AGENT", c:"#6366f1", n:"Empty loop se harness, tools, context, guardrails."}
+];
+const TABS = ["overview","foundations","rag","stt","fourier","conv","agents","sandbox","pdfs"];
+const tabbar = document.getElementById("tabbar");
+const panels = {};
+TABS.forEach(id => {
+  const p = document.getElementById("tab-" + id); panels[id] = p;
+  const b = document.createElement("button");
+  b.innerHTML = p.dataset.title; b.dataset.tab = id; b.setAttribute("role","tab"); b.id = "btn-" + id;
+  b.addEventListener("click", () => showTab(id, true));
+  tabbar.appendChild(b);
+});
+let currentTab = "overview";
+function showTab(id, push){
+  if(!TABS.includes(id)) id = "overview";
+  currentTab = id;
+  TABS.forEach(t => { panels[t].classList.toggle("active", t === id); document.getElementById("btn-" + t).classList.toggle("active", t === id); });
+  if(push && location.hash.replace("#","") !== id && !location.hash.startsWith("#pdfs/")) history.replaceState(null, "", "#" + id);
+  if(push) window.scrollTo({top:0, behavior:"smooth"});
+}
+function parseHash(){
+  const h = decodeURIComponent(location.hash.replace("#",""));
+  if(h.startsWith("pdfs/")){ showTab("pdfs", false); loadPdf(h.slice(5)); return; }
+  if(h.startsWith("pdf=")){ showTab("pdfs", false); loadPdf(h.slice(4)); return; }
+  showTab(h || "overview", false);
+}
+window.addEventListener("hashchange", parseHash);
+
+// keyboard: left/right arrows switch tabs when focus on tab bar
+tabbar.addEventListener("keydown", e => {
+  if(e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  const i = TABS.indexOf(currentTab);
+  const n = (i + (e.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length;
+  showTab(TABS[n], true); document.getElementById("btn-" + TABS[n]).focus();
+});
+
+// PDF library
+const libSide = document.getElementById("libSide");
+const frame = document.getElementById("pdfFrame");
+let currentPdf = null;
+PDFS.forEach(pdf => {
+  const d = document.createElement("div");
+  d.className = "lib-item card-search"; d.dataset.pdf = pdf.f; d.style.borderLeftColor = pdf.c;
+  d.dataset.search = (pdf.t + " " + pdf.f + " " + pdf.n + " " + pdf.g).toLowerCase();
+  d.innerHTML = '<div class="t">' + pdf.t + '</div>' +
+    '<div class="m">' + pdf.g + ' · ' + pdf.p + ' pages · ' + pdf.s + ' · <code>' + pdf.f + '</code></div>' +
+    '<div class="n">' + pdf.n + '</div>' +
+    '<div class="acts"><a href="pdfs/' + pdf.f + '" target="_blank" rel="noopener">↗️ New Tab</a><a href="pdfs/' + pdf.f + '" download>⬇️ Download</a></div>';
+  d.addEventListener("click", e => { if(e.target.tagName === "A") return; loadPdf(pdf.f); history.replaceState(null, "", "#pdfs/" + pdf.f); });
+  libSide.appendChild(d);
+});
+function loadPdf(f){
+  const pdf = PDFS.find(x => x.f === f) || PDFS[0];
+  currentPdf = pdf.f;
+  frame.src = "pdfs/" + pdf.f;
+  document.getElementById("viewerTitle").textContent = "📄 " + pdf.t + " (" + pdf.p + " pages, " + pdf.s + ")";
+  const o = document.getElementById("openNew"), dl = document.getElementById("downloadPdf");
+  o.href = "pdfs/" + pdf.f; dl.href = "pdfs/" + pdf.f; dl.setAttribute("download", pdf.f);
+  libSide.querySelectorAll(".lib-item").forEach(x => x.classList.toggle("active", x.dataset.pdf === pdf.f));
+}
+document.querySelectorAll("[data-pdf]").forEach(btn => {
+  if(btn.classList.contains("lib-item")) return;
+  btn.addEventListener("click", () => {
+    const f = btn.dataset.pdf;
+    showTab("pdfs", false); loadPdf(f);
+    history.replaceState(null, "", "#pdfs/" + f);
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+});
+
+// overview grids
+const qj = document.getElementById("quickJump");
+const jumpColors = {overview:"#7c3aed",foundations:"#9333ea",rag:"#0ea5e9",stt:"#14b8a6",fourier:"#f59e0b",conv:"#f97316",agents:"#6366f1",sandbox:"#ef4444",pdfs:"#db2777"};
+TABS.filter(t => t !== "overview").forEach(t => {
+  const b = document.createElement("button"); b.className = "j"; b.style.background = jumpColors[t];
+  b.innerHTML = panels[t].dataset.title + '<small>' + (panels[t].querySelectorAll(".card").length) + ' cards</small>';
+  b.addEventListener("click", () => showTab(t, true)); qj.appendChild(b);
+});
+const og = document.getElementById("overviewPdfGrid");
+PDFS.forEach(pdf => {
+  const b = document.createElement("button"); b.className = "j card-search"; b.style.background = pdf.c;
+  b.dataset.search = (pdf.t + " " + pdf.f + " " + pdf.n).toLowerCase();
+  b.innerHTML = '📄 ' + pdf.t + '<small>' + pdf.p + ' pages · ' + pdf.s + '</small>';
+  b.addEventListener("click", () => { showTab("pdfs", false); loadPdf(pdf.f); history.replaceState(null, "", "#pdfs/" + pdf.f); window.scrollTo({top:0}); });
+  og.appendChild(b);
+});
+document.getElementById("pdfCount").textContent = PDFS.length + " PDFs";
+
+// progress
+const KEY = "praveen_dl_hub_rev_v1";
+const boxes = Array.from(document.querySelectorAll("input[data-rev]"));
+function loadProg(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+function saveProg(o){ try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
+function updateProg(){
+  const done = boxes.filter(b => b.checked).length;
+  document.getElementById("progText").textContent = done + " / " + boxes.length + " (" + Math.round(done * 100 / boxes.length) + "%)";
+  document.getElementById("progBar").style.width = (done * 100 / boxes.length) + "%";
+}
+const saved = loadProg();
+boxes.forEach(b => { b.checked = !!saved[b.dataset.rev]; b.addEventListener("change", () => { const o = loadProg(); o[b.dataset.rev] = b.checked; saveProg(o); updateProg(); }); });
+document.getElementById("resetProg").addEventListener("click", () => { boxes.forEach(b => b.checked = false); saveProg({}); updateProg(); });
+updateProg();
+
+// copy buttons
+document.querySelectorAll(".copybtn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const txt = btn.parentElement.querySelector("pre").innerText;
+    const done = () => { btn.textContent = "Copied ✓"; setTimeout(() => btn.textContent = "Copy", 1400); };
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(txt).then(done, fallback); } else fallback();
+    function fallback(){ const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); }catch(e){} document.body.removeChild(ta); done(); }
+  });
+});
+
+// search across cards + pdf items, across all tabs
+const search = document.getElementById("search");
+const info = document.getElementById("searchInfo");
+search.addEventListener("input", () => {
+  const q = search.value.trim().toLowerCase();
+  let hits = 0; const tabsHit = new Set();
+  TABS.forEach(t => {
+    panels[t].querySelectorAll(".card").forEach(c => {
+      const m = !q || c.textContent.toLowerCase().includes(q);
+      c.classList.toggle("hidden-search", !m);
+      if(q && m){ hits++; tabsHit.add(t); }
+    });
+  });
+  libSide.querySelectorAll(".lib-item").forEach(it => {
+    const m = !q || it.dataset.search.includes(q) || it.textContent.toLowerCase().includes(q);
+    it.classList.toggle("hidden-search", !m); if(q && m) tabsHit.add("pdfs");
+  });
+  og.querySelectorAll(".card-search").forEach(it => it.classList.toggle("hidden-search", !!q && !it.dataset.search.includes(q)));
+  TABS.forEach(t => { const b = document.getElementById("btn-" + t); b.style.opacity = (!q || tabsHit.has(t) || t === "overview") ? "1" : ".4"; });
+  if(q){
+    info.hidden = false;
+    info.textContent = hits + ' cards mile "' + q + '" ke liye' + (tabsHit.size ? ' · tabs: ' + Array.from(tabsHit).map(t => panels[t].dataset.title.replace(/&amp;/g,"&")).join(", ") : '');
+    if(!tabsHit.has(currentTab) && tabsHit.size){ const first = TABS.find(t => tabsHit.has(t)); showTab(first, false); }
+  } else info.hidden = true;
+});
+
+parseHash();
+loadPdf(currentPdf || PDFS[0].f);
+window.addEventListener("error", e => { console.error("hub error", e.message); });
+</script>
+</body>
+</html>
