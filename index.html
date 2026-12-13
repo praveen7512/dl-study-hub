@@ -271,22 +271,245 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:.86rem}
 @media(max-width:600px){.tab-panel table{display:block;overflow-x:auto;max-width:100%}.agent-notes-scope table{display:table}}
 @media(max-width:560px){.agent-subnav button{padding:6px 11px;font-size:.84rem}.agent-notes-scope .ptitle h1{font-size:1.3rem}}
 </style>
+<meta name="theme-color" content="#141414">
+<style id="netflix-css">
+/* ===== Netflix-style layout (Dec 13 2026). Content untouched, only restyled. ===== */
+:root{--bg:#141414;--ink:#f5f5f5;--muted:#b3b3b3;--card:#1f1f1f;--shadow:0 6px 22px rgba(0,0,0,.45);--nf:#E50914;--nf2:#f6121d;--el2:#262626;--bd:rgba(255,255,255,.1);color-scheme:dark}
+html{background:#141414;scroll-behavior:smooth}
+body{background:#141414;color:#f5f5f5;overflow-x:hidden}
+body.nf-lock{overflow:hidden}
+a{color:#8ab4ff}
+::selection{background:rgba(229,9,20,.55);color:#fff}
+nav.tabs#tabbar{display:none!important}
+/* ---- navbar ---- */
+.nf-nav{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:14px;padding:10px 4vw;background:linear-gradient(180deg,rgba(10,10,10,.94),rgba(20,20,20,.82));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nf-logo{flex:0 0 auto;color:#E50914;text-decoration:none;font-weight:900;font-size:1.25rem;letter-spacing:.5px;text-shadow:0 2px 12px rgba(229,9,20,.35);white-space:nowrap}
+.nf-logo b{font-weight:900;letter-spacing:1.5px}
+.nf-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:0 1 auto;min-width:0}
+.nf-links::-webkit-scrollbar{display:none}
+.nf-links button{flex:0 0 auto;background:none;border:0;color:#e5e5e5;font:inherit;font-size:.88rem;font-weight:600;padding:6px 9px;border-radius:4px;cursor:pointer;white-space:nowrap}
+.nf-links button:hover,.nf-links button:focus-visible{color:#fff;background:rgba(255,255,255,.08);outline:none}
+.nf-search{flex:1 1 220px;min-width:0;position:relative;max-width:380px;margin-left:auto}
+.nf-search:before{content:"🔍";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:.9rem;opacity:.85}
+#search{width:100%;padding:9px 14px 9px 36px;border-radius:4px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.55);color:#fff;font-size:.95rem;outline:none;box-shadow:none}
+#search::placeholder{color:#9a9a9a}
+#search:focus{border-color:#E50914;box-shadow:0 0 0 2px rgba(229,9,20,.35)}
+.nf-chip{flex:0 0 auto;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#f5f5f5;font:inherit;font-size:.85rem;font-weight:700;padding:7px 11px;border-radius:4px;cursor:pointer;white-space:nowrap}
+.nf-chip:hover{border-color:#E50914;background:rgba(229,9,20,.15)}
+.nf-chip-red{background:#E50914;border-color:#E50914;color:#fff}
+.nf-chip-red:hover{background:#f6121d}
+/* ---- hero ---- */
+.nf-hero{position:relative;min-height:min(66vh,540px);display:flex;align-items:flex-end;padding:80px 4vw 46px;background:
+ linear-gradient(90deg,#141414 0%,rgba(20,20,20,.92) 28%,rgba(20,20,20,.35) 62%,rgba(20,20,20,.1) 100%),
+ linear-gradient(0deg,#141414 0%,rgba(20,20,20,0) 38%),
+ url(assets/thumbnails/hero-alwayson.webp) right top/cover no-repeat #141414}
+.nf-hero-in{max-width:640px;position:relative}
+.nf-kicker{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:1.6px;color:#e5e5e5;text-transform:uppercase}
+.nf-kicker b{color:#E50914;margin-right:4px}
+.nf-hero h1{margin:10px 0 10px;font-size:clamp(2.1rem,5.6vw,4rem);line-height:1.03;font-weight:900;letter-spacing:-1px;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.nf-tag{font-size:clamp(1rem,1.6vw,1.18rem);color:#e8e8e8;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.nf-badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.nf-badges span{font-size:.78rem;font-weight:700;color:#e5e5e5;border:1px solid rgba(255,255,255,.35);border-radius:3px;padding:2px 8px;background:rgba(0,0,0,.35)}
+.nf-badges .nf-b-red{background:#E50914;border-color:#E50914;color:#fff}
+.nf-cta{display:flex;flex-wrap:wrap;gap:10px}
+.nf-play,.nf-sec{border:0;font:inherit;font-weight:800;font-size:1.05rem;padding:11px 24px;border-radius:5px;cursor:pointer;transition:.15s}
+.nf-play{background:#E50914;color:#fff;box-shadow:0 6px 22px rgba(229,9,20,.35)}
+.nf-play:hover,.nf-play:focus-visible{background:#f6121d;transform:translateY(-1px);outline:2px solid #fff;outline-offset:2px}
+.nf-sec{background:rgba(109,109,110,.7);color:#fff}
+.nf-sec:hover,.nf-sec:focus-visible{background:rgba(109,109,110,.45);outline:2px solid #fff;outline-offset:2px}
+.nf-prog{margin-top:18px;max-width:360px;font-size:.8rem;color:#b3b3b3;font-weight:600}
+.nf-prog .bar{height:5px;background:rgba(255,255,255,.18);border-radius:3px;overflow:hidden;margin-top:6px}
+.nf-prog .bar>div{height:100%;width:0;background:#E50914;transition:width .3s}
+body.nf-searching .nf-hero{display:none}
+/* ---- rows ---- */
+.nf-browse{position:relative;z-index:2;margin-top:-26px;padding-bottom:30px}
+body.nf-searching .nf-browse{margin-top:14px}
+#nfSearchInfo{margin:0 4vw 6px;color:#b3b3b3;font-size:.92rem}
+#nfSearchInfo b{color:#fff}
+.nf-row{margin:6px 0 2px}
+.nf-row.nf-hide{display:none}
+.nf-row-head{display:flex;align-items:baseline;gap:10px;padding:0 4vw}
+.nf-row-head h2{min-width:0}
+.nf-count,.nf-explore{white-space:nowrap;flex:0 0 auto}
+.nf-row-head h2{margin:0;font-size:clamp(1.05rem,1.8vw,1.4rem);font-weight:800;color:#e5e5e5}
+.nf-count{font-size:.78rem;color:#8c8c8c;font-weight:700}
+.nf-explore{margin-left:auto;font-size:.75rem;color:#54b9c5;font-weight:700;display:none}
+.nf-row-wrap{position:relative}
+.nf-track{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:4vw;padding:12px 4vw 24px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.nf-track::-webkit-scrollbar{display:none}
+.nf-card{flex:0 0 clamp(230px,22vw,300px);scroll-snap-align:start;display:block;background:#1f1f1f;border:0;border-radius:6px;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;overflow:hidden;position:relative;transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.4)}
+.nf-card:hover,.nf-card:focus-visible{transform:translateY(-6px) scale(1.035);box-shadow:0 0 0 2px #E50914,0 0 26px rgba(229,9,20,.35),0 14px 30px rgba(0,0,0,.7);outline:none;z-index:3}
+.nf-card.nf-active{box-shadow:0 0 0 2px #E50914,0 0 18px rgba(229,9,20,.3)}
+.nf-card.nf-hide{display:none}
+.nf-card.nf-match{box-shadow:0 0 0 2px rgba(229,9,20,.75)}
+.nf-thumb{display:block;position:relative;aspect-ratio:16/9;background:#262626;overflow:hidden}
+.nf-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.nf-card:hover .nf-thumb img{transform:scale(1.04)}
+.nf-time{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.78);color:#fff;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:3px;border:1px solid rgba(255,255,255,.15)}
+.nf-meta{display:block;padding:10px 12px 12px}
+.nf-title{display:block;font-weight:800;font-size:.97rem;color:#f5f5f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nf-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.82rem;line-height:1.4;color:#b3b3b3;margin-top:4px;min-height:2.3em}
+.nf-arrow{display:none}
+@media (hover:hover) and (min-width:861px){
+ .nf-arrow{display:flex;align-items:center;justify-content:center;position:absolute;top:12px;bottom:24px;width:4vw;min-width:36px;z-index:5;border:0;background:rgba(20,20,20,.6);color:#fff;font-size:2.4rem;cursor:pointer;opacity:0;transition:opacity .2s}
+ .nf-arrow.l{left:0}.nf-arrow.r{right:0}
+ .nf-row-wrap:hover .nf-arrow{opacity:1}
+ .nf-arrow:hover{background:rgba(20,20,20,.85);color:#E50914}
+}
+footer{color:#808080;border-top:1px solid rgba(255,255,255,.06);margin-top:10px}
+/* ---- reader modal ---- */
+.nf-modal{position:fixed;inset:0;z-index:1000;display:flex;justify-content:center;align-items:flex-start;padding:26px 16px}
+.nf-modal[hidden]{display:none}
+.nf-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.nf-dialog{position:relative;width:min(1060px,100%);height:calc(100vh - 52px);height:calc(100dvh - 52px);display:flex;flex-direction:column;background:#181818;border-radius:10px;box-shadow:0 24px 90px rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.08);overflow:hidden;animation:nfpop .22s ease}
+@keyframes nfpop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.nf-mhead{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 18px;background:linear-gradient(180deg,#242424,#1c1c1c);border-top:3px solid #E50914;border-bottom:1px solid rgba(255,255,255,.1)}
+.nf-mt{flex:1 1 auto;min-width:0}
+.nf-mt small{display:block;font-size:.7rem;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#E50914;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nf-mt h2{margin:1px 0 0;font-size:1.1rem;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nf-mbtns{display:flex;gap:8px;align-items:center;flex:0 0 auto}
+.nf-nav-btn{border:1px solid rgba(255,255,255,.2);background:#2a2a2a;color:#f5f5f5;font:inherit;font-weight:700;font-size:.86rem;padding:7px 12px;border-radius:4px;cursor:pointer}
+.nf-nav-btn:hover:not(:disabled){border-color:#E50914;color:#fff;background:rgba(229,9,20,.18)}
+.nf-nav-btn:disabled{opacity:.35;cursor:default}
+.nf-x{width:38px;height:38px;border-radius:50%;border:0;background:#E50914;color:#fff;font-size:1.05rem;font-weight:900;cursor:pointer;box-shadow:0 3px 14px rgba(229,9,20,.4)}
+.nf-x:hover,.nf-x:focus-visible{background:#f6121d;outline:2px solid #fff;outline-offset:2px}
+.nf-mbody{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-color:#555 #181818}
+#nfBody main{max-width:none;margin:0;padding:20px 26px 46px}
+#nfBody .tab-head h2{color:#fff}
+/* the PDF viewer lives inside the modal */
+#nfBody .lib-view iframe{height:70vh}
+/* lightbox must sit above the reader modal */
+.agent-notes-scope .lightbox{z-index:3000}
+/* ---- dark overrides for legacy (light) hub content ---- */
+code{background:rgba(255,255,255,.1);color:#ffcf9e}
+.card{background:#1f1f1f;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 6px 18px rgba(0,0,0,.35);color:#ececec}
+.card h3{color:#fff}
+.tab-head small,#searchInfo{color:#b3b3b3}
+.yaad{background:linear-gradient(120deg,rgba(245,158,11,.16),rgba(236,72,153,.12));border-color:#d97706;color:#f5ead0}
+.yaad b{color:#fbbf24}
+.next{background:linear-gradient(120deg,rgba(16,185,129,.16),rgba(14,165,233,.12));color:#dcf5ea}
+.next b{color:#34d399}
+.warn{background:rgba(239,68,68,.13);color:#fde2e2}
+.flow span{background:rgba(99,102,241,.18);border-color:rgba(129,140,248,.45);color:#d6dbff}
+.flow i{color:#f472b6}
+.flow.alt span{background:rgba(236,72,153,.16);border-color:rgba(244,114,182,.45);color:#ffd3ea}
+.codeblock pre{background:#0f1628;color:#e0e7ff;border:1px solid #232d4a}
+.copybtn{background:#E50914}
+.copybtn:hover{background:#f6121d}
+details.qa{background:#232323;border-color:rgba(255,255,255,.1)}
+details.qa[open]{background:#262626}
+details.qa summary{color:#a5b4fc}
+.pdfbtn.alt{background:transparent;color:#d6dbff;border-color:rgba(165,180,252,.5)}
+th,td{border-color:rgba(255,255,255,.12)}
+th{background:#2a2a2a;color:#f0f0f0}
+.chk li{border-bottom-color:rgba(255,255,255,.08)}
+.chk input{accent-color:#E50914}
+.chk input:checked + span{color:#7d7d7d}
+.tag{background:rgba(251,191,36,.16);color:#fcd34d}
+.lib-item{background:#1f1f1f;box-shadow:0 0 0 1px rgba(255,255,255,.07)}
+.lib-item.active{background:#2a2a2a;outline-color:#E50914}
+.lib-item .m,.lib-item .n{color:#b3b3b3}
+.lib-item .acts a,.viewer-bar a,.viewer-bar button{background:#2a2a2a;color:#f0f0f0;border-color:rgba(255,255,255,.18)}
+.lib-view{background:#1f1f1f;box-shadow:0 0 0 1px rgba(255,255,255,.07)}
+.viewer-bar{background:#262626;border-bottom-color:rgba(255,255,255,.1)}
+.lib-note{color:#b3b3b3}
+/* agent notes scope: dark variables + lighter accent tones */
+.agent-notes-scope{--bg:#181818;--fg:#ececec;--card:#1f1f1f;--muted:#b3b3b3;--line:rgba(255,255,255,.12);--soft:#272727;--link:#8ab4ff;--ink2:#f1f1ff;--codebg:rgba(255,255,255,.1);--shadow:0 2px 10px rgba(0,0,0,.35)}
+.agent-notes-scope .blue{--c:#60a5fa}.agent-notes-scope .emerald{--c:#34d399}.agent-notes-scope .rose{--c:#fb7185}.agent-notes-scope .amber{--c:#fbbf24}
+.agent-notes-scope .violet{--c:#a78bfa}.agent-notes-scope .cyan{--c:#22d3ee}.agent-notes-scope .slate{--c:#94a3b8}.agent-notes-scope .indigo{--c:#818cf8}
+.agent-notes-scope .pink{--c:#f472b6}.agent-notes-scope .lime{--c:#a3e635}
+.agent-notes-scope code{color:#ffcf9e}
+.agent-notes-scope .sb,.agent-notes-scope .tb,.agent-notes-scope .banner .lab,.agent-notes-scope .btn,.agent-notes-scope .trace li::before{color:#111}
+.agent-notes-scope .callout{background:rgba(245,158,11,.12);color:#f3e7c4;border-color:rgba(242,214,117,.35);border-left-color:#f59e0b}
+.agent-notes-scope .callout b{color:#fbbf24}
+.agent-notes-scope .box{border-color:rgba(233,196,106,.5)}
+.agent-notes-scope .seqwrap{background:#f3f5fa;border-color:rgba(255,255,255,.15)}
+.agent-notes-scope figure{background:#202020}
+.agent-subnav{background:rgba(24,24,24,.96);border-bottom:1px solid rgba(255,255,255,.1)}
+#nfBody .agent-subnav{top:0}
+.agent-subnav .sublbl{color:#8c8c8c}
+.agent-subnav button{background:#262626;color:#e5e5e5;border-color:rgba(255,255,255,.16)}
+.agent-subnav button .num{background:rgba(255,255,255,.1);color:#e5e5e5}
+.agent-subnav button:hover{border-color:#E50914}
+.agent-subnav button[aria-selected=true]{background:#E50914;border-color:#E50914;color:#fff;box-shadow:0 3px 12px rgba(229,9,20,.4)}
+.agent-modnav{border-top-color:rgba(255,255,255,.12)}
+.agent-modnav button{background:#E50914;box-shadow:0 3px 12px rgba(229,9,20,.35)}
+.agent-modnav button.prev{background:#262626;color:#f0f0f0;border:1px solid rgba(255,255,255,.2)}
+/* ---- responsive ---- */
+.nf-hide-sm{display:inline}
+@media (max-width:1100px){.nf-links{display:none}}
+@media (max-width:860px){.lib-item{min-width:230px}}
+@media (max-width:600px){
+ .nf-nav{flex-wrap:wrap;gap:8px 8px;padding:8px 12px}
+ .nf-logo{font-size:1rem;flex:1 1 auto;letter-spacing:0}
+ .nf-logo b{letter-spacing:.5px}
+ .nf-search{order:5;flex:1 1 100%;max-width:none;margin:0}
+ .nf-chip{padding:6px 9px;font-size:.8rem}
+ .nf-hide-sm{display:none}
+ .nf-hero{min-height:0;padding:150px 16px 34px;background:
+  linear-gradient(0deg,#141414 0%,#141414 52%,rgba(20,20,20,.55) 78%,rgba(20,20,20,.15) 100%),
+  url(assets/thumbnails/hero-alwayson.webp) 78% top/auto 100% no-repeat #141414}
+ .nf-hero h1{font-size:2.15rem}
+ .nf-play,.nf-sec{flex:1 1 auto;padding:11px 14px;font-size:.98rem;text-align:center}
+ .nf-browse{margin-top:0}
+ .nf-row-head{padding:0 14px}
+ .nf-row-head h2{font-size:1.02rem}
+ .nf-explore{display:inline}
+ .nf-track{padding:10px 14px 20px;scroll-padding-left:14px;gap:10px}
+ .nf-card{flex-basis:68vw}
+ .nf-card:hover{transform:none}
+ #nfSearchInfo{margin:0 14px 6px}
+ .nf-modal{padding:0}
+ .nf-dialog{height:100vh;height:100dvh;border-radius:0;border:0}
+ .nf-mhead{padding:8px 10px 8px 12px;gap:8px}
+ .nf-mt h2{font-size:.98rem}
+ .nf-nav-btn{padding:7px 10px}
+ .nf-x{width:34px;height:34px}
+ #nfBody main{padding:14px 12px 40px}
+ #nfBody .lib-view iframe{height:62vh}
+}
+@media (prefers-reduced-motion:reduce){.nf-card,.nf-thumb img,.nf-dialog{transition:none;animation:none}}
+/* legacy colored chips/buttons carry white text: deepen their inline colour for contrast on dark */
+.jump .j,.chk .grp{background-image:linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,.34))!important}
+.jump .j{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 6px 16px rgba(0,0,0,.4)}
+</style>
 </head>
 <body>
-<header class="hero">
-  <h1>🧠 Praveen's DL &amp; AI Study Hub</h1>
-  <p>Jo bhi ab tak padha hai, sab ek jagah: tabs, checklists, mnemonics aur saare PDFs. Offline chalta hai, bhai 🚀</p>
-  <div class="hero-row">
-    <div class="search-wrap"><input id="search" type="search" placeholder="Search karo: RAG, mel, Fourier, LangGraph, KV cache, MCP, W_q, PDF..." aria-label="Search"></div>
-    <div class="progress-box">
-      <div class="lbl"><span>📈 Revision progress</span><span id="progText">0 / 0</span></div>
-      <div class="bar"><div id="progBar"></div></div>
-    </div>
-  </div>
+<header class="nf-nav" id="nfNav">
+  <a class="nf-logo" href="./" id="nfHome" aria-label="DL &amp; AI Study Hub home">DL &amp; AI <b>STUDY HUB</b></a>
+  <nav class="nf-links" aria-label="Jump to row"><button type="button" data-row="row-agent-eng">Agents</button><button type="button" data-row="row-agent-systems">Memory</button><button type="button" data-row="row-attn-prompt">Attention</button><button type="button" data-row="row-core">Core DL</button><button type="button" data-row="row-systems">Systems</button><button type="button" data-row="row-library">Checklist</button><button type="button" data-row="row-pdf">PDFs</button></nav>
+  <div class="nf-search search-wrap"><input id="search" type="search" placeholder="Search: RAG, mel, KV cache, MCP, W_q, PDF..." aria-label="Search" autocomplete="off"></div>
+  <button type="button" class="nf-chip" id="nfCheck" title="Revision checklist">✅ <span id="progText">0 / 0</span></button>
+  <button type="button" class="nf-chip nf-chip-red" id="nfPdfs" title="All 22 PDFs" aria-label="All 22 PDFs">📚<span class="nf-hide-sm"> All 22 PDFs</span></button>
 </header>
+<section class="nf-hero" id="nfHero" aria-label="Featured module">
+  <div class="nf-hero-in">
+    <span class="nf-kicker"><b>★</b> FEATURED MODULE · Stanford CS146S · Lee Robinson</span>
+    <h1>🌙 Always-On Agents</h1>
+    <p class="nf-tag">Agent jo tumhare prompt ka wait nahi karta: cron, webhook, email pe khud jaagta hai, kaam karta hai, sirf zaroori ho tab disturb karta hai, phir so jaata hai. 😴⚡</p>
+    <div class="nf-badges"><span class="nf-b-red">13 min read</span><span>6 slides</span><span>13 agent modules</span><span>44 cards</span><span>22 PDFs</span></div>
+    <div class="nf-cta"><button type="button" class="nf-play" data-open="alwayson">▶ Start Reading</button><button type="button" class="nf-sec" data-open="pdfs">📚 Browse All 22 PDFs</button></div>
+    <div class="nf-prog"><span>📈 Revision progress</span><div class="bar"><div id="progBar"></div></div></div>
+  </div>
+</section>
+<div class="nf-browse" id="nfBrowse">
+<p id="nfSearchInfo" hidden></p>
+<section class="nf-row" id="row-agent-eng" aria-label="🛠️ Agent Engineering &amp; Harness"><div class="nf-row-head"><h2>🛠️ Agent Engineering &amp; Harness</h2><span class="nf-count">6 modules</span><span class="nf-explore">Swipe →</span></div><div class="nf-row-wrap"><button class="nf-arrow l" type="button" aria-label="Scroll left" tabindex="-1">‹</button><div class="nf-track"><button class="nf-card" type="button" data-card="ace" aria-label="🧠 ACE: Agentic Context Engineering: Context ko evolving playbook banao: Generator → Reflector → Curator loop."><span class="nf-thumb"><img src="assets/thumbnails/ace.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">8 min read</span></span><span class="nf-meta"><span class="nf-title">🧠 ACE: Agentic Context Engineering</span><span class="nf-desc">Context ko evolving playbook banao: Generator → Reflector → Curator loop.</span></span></button><button class="nf-card" type="button" data-card="harness" aria-label="🛠️ Coding Agent Harness: Empty loop se full harness: tools, context, compaction aur guardrails."><span class="nf-thumb"><img src="assets/thumbnails/harness.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">15 min read</span></span><span class="nf-meta"><span class="nf-title">🛠️ Coding Agent Harness</span><span class="nf-desc">Empty loop se full harness: tools, context, compaction aur guardrails.</span></span></button><button class="nf-card" type="button" data-card="api" aria-label="📦 Anthropic API JSON: Response = blocks ka array; tool_use → tool_result ka sequence diagram."><span class="nf-thumb"><img src="assets/thumbnails/api.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">5 min read</span></span><span class="nf-meta"><span class="nf-title">📦 Anthropic API JSON</span><span class="nf-desc">Response = blocks ka array; tool_use → tool_result ka sequence diagram.</span></span></button><button class="nf-card" type="button" data-card="inference" aria-label="⚡ Inference Engineering: Trained LLM ko production mein fast aur sasta kaise chalate hain."><span class="nf-thumb"><img src="assets/thumbnails/inference.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">4 min read</span></span><span class="nf-meta"><span class="nf-title">⚡ Inference Engineering</span><span class="nf-desc">Trained LLM ko production mein fast aur sasta kaise chalate hain.</span></span></button><button class="nf-card" type="button" data-card="subagents" aria-label="🤖 Sub-Agents Deep Dive: Fresh-context helper agent: kaun call karta hai, jawab kaise aata hai."><span class="nf-thumb"><img src="assets/thumbnails/subagents.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">9 min read</span></span><span class="nf-meta"><span class="nf-title">🤖 Sub-Agents Deep Dive</span><span class="nf-desc">Fresh-context helper agent: kaun call karta hai, jawab kaise aata hai.</span></span></button><button class="nf-card" type="button" data-card="oneloop" aria-label="🧩 Subagents or One Loop?: Anthropic ka rule of thumb: kab subagent, kab ek hi loop kaafi hai."><span class="nf-thumb"><img src="assets/thumbnails/oneloop.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">7 min read</span></span><span class="nf-meta"><span class="nf-title">🧩 Subagents or One Loop?</span><span class="nf-desc">Anthropic ka rule of thumb: kab subagent, kab ek hi loop kaafi hai.</span></span></button></div><button class="nf-arrow r" type="button" aria-label="Scroll right" tabindex="-1">›</button></div></section>
+<section class="nf-row" id="row-agent-systems" aria-label="🧠 Memory, Multi-Agent &amp; Always-On"><div class="nf-row-head"><h2>🧠 Memory, Multi-Agent &amp; Always-On</h2><span class="nf-count">4 modules</span><span class="nf-explore">Swipe →</span></div><div class="nf-row-wrap"><button class="nf-arrow l" type="button" aria-label="Scroll left" tabindex="-1">‹</button><div class="nf-track"><button class="nf-card" type="button" data-card="memory" aria-label="🧠 Agent Memory: MemGPT: MemGPT aur memory types: context = RAM, archival = disk wala jugaad."><span class="nf-thumb"><img src="assets/thumbnails/memory.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">15 min read</span></span><span class="nf-meta"><span class="nf-title">🧠 Agent Memory: MemGPT</span><span class="nf-desc">MemGPT aur memory types: context = RAM, archival = disk wala jugaad.</span></span></button><button class="nf-card" type="button" data-card="multiagent" aria-label="🤝 Multi-Agent Systems: Kab multiple agents madad karte hain, aur kab ulta nuksaan."><span class="nf-thumb"><img src="assets/thumbnails/multiagent.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">15 min read</span></span><span class="nf-meta"><span class="nf-title">🤝 Multi-Agent Systems</span><span class="nf-desc">Kab multiple agents madad karte hain, aur kab ulta nuksaan.</span></span></button><button class="nf-card" type="button" data-card="tools" aria-label="🔧 Tools + MCP: Function calling se MCP tak: model ko haath-pair kaise milte hain."><span class="nf-thumb"><img src="assets/thumbnails/tools.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">14 min read</span></span><span class="nf-meta"><span class="nf-title">🔧 Tools + MCP</span><span class="nf-desc">Function calling se MCP tak: model ko haath-pair kaise milte hain.</span></span></button><button class="nf-card" type="button" data-card="alwayson" aria-label="🌙 Always-On Agents: Triggers pe khud jaagta agent: Temporal, send_to_user, memory layers."><span class="nf-thumb"><img src="assets/thumbnails/alwayson.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">13 min read</span></span><span class="nf-meta"><span class="nf-title">🌙 Always-On Agents</span><span class="nf-desc">Triggers pe khud jaagta agent: Temporal, send_to_user, memory layers.</span></span></button></div><button class="nf-arrow r" type="button" aria-label="Scroll right" tabindex="-1">›</button></div></section>
+<section class="nf-row" id="row-attn-prompt" aria-label="🎯 Attention Weights &amp; Prompting"><div class="nf-row-head"><h2>🎯 Attention Weights &amp; Prompting</h2><span class="nf-count">3 modules</span><span class="nf-explore">Swipe →</span></div><div class="nf-row-wrap"><button class="nf-arrow l" type="button" aria-label="Scroll left" tabindex="-1">‹</button><div class="nf-track"><button class="nf-card" type="button" data-card="wqkv" aria-label="🎯 W_q, W_k, W_v: Party analogy + 2-head diagram + PyTorch: weights kahaan se aaye?"><span class="nf-thumb"><img src="assets/thumbnails/wqkv.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">9 min read</span></span><span class="nf-meta"><span class="nf-title">🎯 W_q, W_k, W_v</span><span class="nf-desc">Party analogy + 2-head diagram + PyTorch: weights kahaan se aaye?</span></span></button><button class="nf-card" type="button" data-card="proactive" aria-label="🔔 Proactive Agents: Trigger → Interrupt Gate → Feedback: kab disturb kare, kab chup rahe."><span class="nf-thumb"><img src="assets/thumbnails/proactive.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">5 min read</span></span><span class="nf-meta"><span class="nf-title">🔔 Proactive Agents</span><span class="nf-desc">Trigger → Interrupt Gate → Feedback: kab disturb kare, kab chup rahe.</span></span></button><button class="nf-card" type="button" data-card="promptorder" aria-label="🔀 Prompt Order Sensitivity: Examples ka order badla, accuracy hili: GlobalE / LocalE fix."><span class="nf-thumb"><img src="assets/thumbnails/promptorder.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">5 min read</span></span><span class="nf-meta"><span class="nf-title">🔀 Prompt Order Sensitivity</span><span class="nf-desc">Examples ka order badla, accuracy hili: GlobalE / LocalE fix.</span></span></button></div><button class="nf-arrow r" type="button" aria-label="Scroll right" tabindex="-1">›</button></div></section>
+<section class="nf-row" id="row-core" aria-label="🧱 Core DL, Transformers &amp; Signals"><div class="nf-row-head"><h2>🧱 Core DL, Transformers &amp; Signals</h2><span class="nf-count">4 tabs</span><span class="nf-explore">Swipe →</span></div><div class="nf-row-wrap"><button class="nf-arrow l" type="button" aria-label="Scroll left" tabindex="-1">‹</button><div class="nf-track"><button class="nf-card" type="button" data-card="foundations" aria-label="🧱 DL Foundations: NN, NLP, Attention: Pehle ke sessions: Vizuara NNFS, NLP guide, CampusX attention series, CV roadmap"><span class="nf-thumb"><img src="assets/thumbnails/tab-foundations.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">4 min read</span></span><span class="nf-meta"><span class="nf-title">🧱 DL Foundations: NN, NLP, Attention</span><span class="nf-desc">Pehle ke sessions: Vizuara NNFS, NLP guide, CampusX attention series, CV roadmap</span></span></button><button class="nf-card" type="button" data-card="stt" aria-label="🎙️ STT, Mel &amp; Whisper: &quot;hello&quot; bolne se keyboard tak"><span class="nf-thumb"><img src="assets/thumbnails/tab-stt.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">3 min read</span></span><span class="nf-meta"><span class="nf-title">🎙️ STT, Mel &amp; Whisper</span><span class="nf-desc">&quot;hello&quot; bolne se keyboard tak</span></span></button><button class="nf-card" type="button" data-card="fourier" aria-label="🌊 Fourier Transform &amp; Image Freq: Leher ko todo, frequencies tolo, wapas jodo"><span class="nf-thumb"><img src="assets/thumbnails/tab-fourier.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">4 min read</span></span><span class="nf-meta"><span class="nf-title">🌊 Fourier Transform &amp; Image Freq</span><span class="nf-desc">Leher ko todo, frequencies tolo, wapas jodo</span></span></button><button class="nf-card" type="button" data-card="conv" aria-label="🔲 Convolution &amp; Polynomials: Kernel slide, multiply, sum"><span class="nf-thumb"><img src="assets/thumbnails/tab-conv.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">2 min read</span></span><span class="nf-meta"><span class="nf-title">🔲 Convolution &amp; Polynomials</span><span class="nf-desc">Kernel slide, multiply, sum</span></span></button></div><button class="nf-arrow r" type="button" aria-label="Scroll right" tabindex="-1">›</button></div></section>
+<section class="nf-row" id="row-systems" aria-label="🏭 Systems: RAG, Agents &amp; Sandboxes"><div class="nf-row-head"><h2>🏭 Systems: RAG, Agents &amp; Sandboxes</h2><span class="nf-count">3 tabs</span><span class="nf-explore">Swipe →</span></div><div class="nf-row-wrap"><button class="nf-arrow l" type="button" aria-label="Scroll left" tabindex="-1">‹</button><div class="nf-track"><button class="nf-card" type="button" data-card="rag" aria-label="📚 RAG &amp; Chunking: Taj Mahal example + Vizuara Production RAG Workshop Part 1"><span class="nf-thumb"><img src="assets/thumbnails/tab-rag.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">3 min read</span></span><span class="nf-meta"><span class="nf-title">📚 RAG &amp; Chunking</span><span class="nf-desc">Taj Mahal example + Vizuara Production RAG Workshop Part 1</span></span></button><button class="nf-card" type="button" data-card="agents" aria-label="🏭 AI Agents, Software Factory &amp; LangGraph: Naya context (10 Dec ke baad)"><span class="nf-thumb"><img src="assets/thumbnails/tab-agents.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">2 min read</span></span><span class="nf-meta"><span class="nf-title">🏭 AI Agents, Software Factory &amp; LangGraph</span><span class="nf-desc">Naya context (10 Dec ke baad)</span></span></button><button class="nf-card" type="button" data-card="sandbox" aria-label="📦 Sandboxes, Android Internals &amp; Emulators: Agent sandbox + Android app sandbox + emulators + AOSP"><span class="nf-thumb"><img src="assets/thumbnails/tab-sandbox.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">2 min read</span></span><span class="nf-meta"><span class="nf-title">📦 Sandboxes, Android Internals &amp; Emulators</span><span class="nf-desc">Agent sandbox + Android app sandbox + emulators + AOSP</span></span></button></div><button class="nf-arrow r" type="button" aria-label="Scroll right" tabindex="-1">›</button></div></section>
+<section class="nf-row" id="row-library" aria-label="🗺️ Library &amp; Revision"><div class="nf-row-head"><h2>🗺️ Library &amp; Revision</h2><span class="nf-count">2 tabs</span><span class="nf-explore">Swipe →</span></div><div class="nf-row-wrap"><button class="nf-arrow l" type="button" aria-label="Scroll left" tabindex="-1">‹</button><div class="nf-track"><button class="nf-card" type="button" data-card="overview" aria-label="🗺️ Overview &amp; Checklist: Poora map, 45-item revision checklist aur saare PDFs ek jagah."><span class="nf-thumb"><img src="assets/thumbnails/tab-overview.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">✅ 45 items</span></span><span class="nf-meta"><span class="nf-title">🗺️ Overview &amp; Checklist</span><span class="nf-desc">Poora map, 45-item revision checklist aur saare PDFs ek jagah.</span></span></button><button class="nf-card" type="button" data-card="pdfs" aria-label="🗂️ All PDFs Library: Left se PDF chuno, yahin padho ya download karo: 22 PDFs."><span class="nf-thumb"><img src="assets/thumbnails/tab-pdfs.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">22 PDFs</span></span><span class="nf-meta"><span class="nf-title">🗂️ All PDFs Library</span><span class="nf-desc">Left se PDF chuno, yahin padho ya download karo: 22 PDFs.</span></span></button></div><button class="nf-arrow r" type="button" aria-label="Scroll right" tabindex="-1">›</button></div></section>
+<section class="nf-row" id="row-pdf" aria-label="🗂️ All 22 PDFs Library"><div class="nf-row-head"><h2>🗂️ All 22 PDFs Library</h2><span class="nf-count">22 PDFs</span><span class="nf-explore">Swipe →</span></div><div class="nf-row-wrap"><button class="nf-arrow l" type="button" aria-label="Scroll left" tabindex="-1">‹</button><div class="nf-track"><button class="nf-card" type="button" data-card="pdf:nn_from_scratch_lecture1_summary.pdf" aria-label="📄 NNFS Lecture 1: Neurons &amp; Layers: Neuron, layer aur loops from scratch."><span class="nf-thumb"><img src="assets/thumbnails/pdf-nn_from_scratch_lecture1_summary.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">10 pages</span></span><span class="nf-meta"><span class="nf-title">📄 NNFS Lecture 1: Neurons &amp; Layers</span><span class="nf-desc">Neuron, layer aur loops from scratch.</span></span></button><button class="nf-card" type="button" data-card="pdf:nn_from_scratch_lecture2_summary.pdf" aria-label="📄 NNFS Lecture 2: NumPy &amp; Dot Product: Ek np.dot: neuron, layer, batch."><span class="nf-thumb"><img src="assets/thumbnails/pdf-nn_from_scratch_lecture2_summary.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">12 pages</span></span><span class="nf-meta"><span class="nf-title">📄 NNFS Lecture 2: NumPy &amp; Dot Product</span><span class="nf-desc">Ek np.dot: neuron, layer, batch.</span></span></button><button class="nf-card" type="button" data-card="pdf:nn_from_scratch_lecture3_summary.pdf" aria-label="📄 NNFS Lecture 3: Stacking Layers: 2-layer network ka forward pass."><span class="nf-thumb"><img src="assets/thumbnails/pdf-nn_from_scratch_lecture3_summary.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">11 pages</span></span><span class="nf-meta"><span class="nf-title">📄 NNFS Lecture 3: Stacking Layers</span><span class="nf-desc">2-layer network ka forward pass.</span></span></button><button class="nf-card" type="button" data-card="pdf:nn_from_scratch_lecture5_summary.pdf" aria-label="📄 NNFS Lecture 5: Summation &amp; Broadcasting: np.sum, axis, keepdims, broadcasting."><span class="nf-thumb"><img src="assets/thumbnails/pdf-nn_from_scratch_lecture5_summary.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">11 pages</span></span><span class="nf-meta"><span class="nf-title">📄 NNFS Lecture 5: Summation &amp; Broadcasting</span><span class="nf-desc">np.sum, axis, keepdims, broadcasting.</span></span></button><button class="nf-card" type="button" data-card="pdf:nlp_visual_guide.pdf" aria-label="📄 NLP Visual Guide (14 stops): Text cleaning se BERT/GPT/RLHF tak."><span class="nf-thumb"><img src="assets/thumbnails/pdf-nlp_visual_guide.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">17 pages</span></span><span class="nf-meta"><span class="nf-title">📄 NLP Visual Guide (14 stops)</span><span class="nf-desc">Text cleaning se BERT/GPT/RLHF tak.</span></span></button><button class="nf-card" type="button" data-card="pdf:self_attention_campusx_notes.pdf" aria-label="📄 What is Self-Attention?: Static se contextual embeddings."><span class="nf-thumb"><img src="assets/thumbnails/pdf-self_attention_campusx_notes.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">13 pages</span></span><span class="nf-meta"><span class="nf-title">📄 What is Self-Attention?</span><span class="nf-desc">Static se contextual embeddings.</span></span></button><button class="nf-card" type="button" data-card="pdf:self_attention_in_transformers_notes.pdf" aria-label="📄 Self-Attention in Transformers (code): Mix, dot, softmax, Q/K/V."><span class="nf-thumb"><img src="assets/thumbnails/pdf-self_attention_in_transformers_notes.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">16 pages</span></span><span class="nf-meta"><span class="nf-title">📄 Self-Attention in Transformers (code)</span><span class="nf-desc">Mix, dot, softmax, Q/K/V.</span></span></button><button class="nf-card" type="button" data-card="pdf:self_attention_geometric_intuition_notes.pdf" aria-label="📄 Self-Attention Geometric Intuition: Arrows, angles, parallelogram."><span class="nf-thumb"><img src="assets/thumbnails/pdf-self_attention_geometric_intuition_notes.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">13 pages</span></span><span class="nf-meta"><span class="nf-title">📄 Self-Attention Geometric Intuition</span><span class="nf-desc">Arrows, angles, parallelogram.</span></span></button><button class="nf-card" type="button" data-card="pdf:why_self_attention_called_self_notes.pdf" aria-label="📄 Why is Self-Attention called Self?: Luong attention vs self-attention."><span class="nf-thumb"><img src="assets/thumbnails/pdf-why_self_attention_called_self_notes.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">13 pages</span></span><span class="nf-meta"><span class="nf-title">📄 Why is Self-Attention called Self?</span><span class="nf-desc">Luong attention vs self-attention.</span></span></button><button class="nf-card" type="button" data-card="pdf:multi_head_attention_notes.pdf" aria-label="📄 Multi-head Attention: Split heads, concat, W-O mix."><span class="nf-thumb"><img src="assets/thumbnails/pdf-multi_head_attention_notes.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">14 pages</span></span><span class="nf-meta"><span class="nf-title">📄 Multi-head Attention</span><span class="nf-desc">Split heads, concat, W-O mix.</span></span></button><button class="nf-card" type="button" data-card="pdf:positional_encoding_notes.pdf" aria-label="📄 Positional Encoding: Sin/cos position waves add karna."><span class="nf-thumb"><img src="assets/thumbnails/pdf-positional_encoding_notes.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">15 pages</span></span><span class="nf-meta"><span class="nf-title">📄 Positional Encoding</span><span class="nf-desc">Sin/cos position waves add karna.</span></span></button><button class="nf-card" type="button" data-card="pdf:cv_roadmap.pdf" aria-label="📄 Computer Vision Roadmap: Pixels se CNN, detection, ViT tak."><span class="nf-thumb"><img src="assets/thumbnails/pdf-cv_roadmap.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">13 pages</span></span><span class="nf-meta"><span class="nf-title">📄 Computer Vision Roadmap</span><span class="nf-desc">Pixels se CNN, detection, ViT tak.</span></span></button><button class="nf-card" type="button" data-card="pdf:rag_taj_mahal_slideshow.pdf" aria-label="📄 RAG ka safar: Taj Mahal slideshow: Taj Mahal page se jawab tak."><span class="nf-thumb"><img src="assets/thumbnails/pdf-rag_taj_mahal_slideshow.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">10 pages</span></span><span class="nf-meta"><span class="nf-title">📄 RAG ka safar: Taj Mahal slideshow</span><span class="nf-desc">Taj Mahal page se jawab tak.</span></span></button><button class="nf-card" type="button" data-card="pdf:rag_workshop_part1_notes.pdf" aria-label="📄 Production RAG Workshop Part 1: Ingest, EDA, chunking strategies."><span class="nf-thumb"><img src="assets/thumbnails/pdf-rag_workshop_part1_notes.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">16 pages</span></span><span class="nf-meta"><span class="nf-title">📄 Production RAG Workshop Part 1</span><span class="nf-desc">Ingest, EDA, chunking strategies.</span></span></button><button class="nf-card" type="button" data-card="pdf:stt_waveform_slides.pdf" aria-label="📄 STT: Awaaz se numbers tak: &#x27;hello&#x27; ka safar: wave, mic, sampling."><span class="nf-thumb"><img src="assets/thumbnails/pdf-stt_waveform_slides.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">7 pages</span></span><span class="nf-meta"><span class="nf-title">📄 STT: Awaaz se numbers tak</span><span class="nf-desc">&#x27;hello&#x27; ka safar: wave, mic, sampling.</span></span></button><button class="nf-card" type="button" data-card="pdf:mel_spectrogram_slides.pdf" aria-label="📄 Mel Spectrogram slides: Frames, FFT, mel filterbank, log."><span class="nf-thumb"><img src="assets/thumbnails/pdf-mel_spectrogram_slides.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">6 pages</span></span><span class="nf-meta"><span class="nf-title">📄 Mel Spectrogram slides</span><span class="nf-desc">Frames, FFT, mel filterbank, log.</span></span></button><button class="nf-card" type="button" data-card="pdf:mel_spectrogram_shapes.pdf" aria-label="📄 Mel Spectrogram: shapes: Har triangle ka weighted sum = ek mel value."><span class="nf-thumb"><img src="assets/thumbnails/pdf-mel_spectrogram_shapes.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">1 pages</span></span><span class="nf-meta"><span class="nf-title">📄 Mel Spectrogram: shapes</span><span class="nf-desc">Har triangle ka weighted sum = ek mel value.</span></span></button><button class="nf-card" type="button" data-card="pdf:fourier_real_life_notes.pdf" aria-label="📄 Fourier: Real Life notes: EQ, JPEG, MRI, vibration + 7 practice Qs."><span class="nf-thumb"><img src="assets/thumbnails/pdf-fourier_real_life_notes.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">4 pages</span></span><span class="nf-meta"><span class="nf-title">📄 Fourier: Real Life notes</span><span class="nf-desc">EQ, JPEG, MRI, vibration + 7 practice Qs.</span></span></button><button class="nf-card" type="button" data-card="pdf:fourier_transform_slides.pdf" aria-label="📄 Fourier Transform slides: Zero se samajh + practice Q&amp;A."><span class="nf-thumb"><img src="assets/thumbnails/pdf-fourier_transform_slides.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">12 pages</span></span><span class="nf-meta"><span class="nf-title">📄 Fourier Transform slides</span><span class="nf-desc">Zero se samajh + practice Q&amp;A.</span></span></button><button class="nf-card" type="button" data-card="pdf:harness-engineering-hinglish.pdf" aria-label="📄 Harness Engineering (paper notes): Coding agents ka anatomy, 11 systems."><span class="nf-thumb"><img src="assets/thumbnails/pdf-harness-engineering-hinglish.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">62 pages</span></span><span class="nf-meta"><span class="nf-title">📄 Harness Engineering (paper notes)</span><span class="nf-desc">Coding agents ka anatomy, 11 systems.</span></span></button><button class="nf-card" type="button" data-card="pdf:coding-agent-harness-notes-hinglish.pdf" aria-label="📄 Design Your Own Coding Agent Harness: Video notes: agent loop, compaction, evals."><span class="nf-thumb"><img src="assets/thumbnails/pdf-coding-agent-harness-notes-hinglish.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">43 pages</span></span><span class="nf-meta"><span class="nf-title">📄 Design Your Own Coding Agent Harness</span><span class="nf-desc">Video notes: agent loop, compaction, evals.</span></span></button><button class="nf-card" type="button" data-card="pdf:coding-agent-harness-study-notes.pdf" aria-label="📄 Build a Coding Agent Harness (workshop): Empty loop se harness, tools, context, guardrails."><span class="nf-thumb"><img src="assets/thumbnails/pdf-coding-agent-harness-study-notes.webp" alt="" width="640" height="360" decoding="async"><span class="nf-time">15 pages</span></span><span class="nf-meta"><span class="nf-title">📄 Build a Coding Agent Harness (workshop)</span><span class="nf-desc">Empty loop se harness, tools, context, guardrails.</span></span></button></div><button class="nf-arrow r" type="button" aria-label="Scroll right" tabindex="-1">›</button></div></section>
+</div>
+<nav class="tabs" id="tabbar" role="tablist" aria-label="Topics" hidden></nav>
 
-<nav class="tabs" id="tabbar" role="tablist" aria-label="Topics"></nav>
-
+<div class="nf-modal" id="nfModal" hidden>
+<div class="nf-backdrop" id="nfBackdrop"></div>
+<div class="nf-dialog" role="dialog" aria-modal="true" aria-labelledby="nfMTitle">
+<div class="nf-mhead"><div class="nf-mt"><small id="nfMRow"></small><h2 id="nfMTitle">Module</h2></div>
+<div class="nf-mbtns"><button type="button" id="nfPrev" class="nf-nav-btn" aria-label="Previous module">‹ <span class="nf-hide-sm">Prev</span></button><button type="button" id="nfNext" class="nf-nav-btn" aria-label="Next module"><span class="nf-hide-sm">Next</span> ›</button><button type="button" id="nfClose" class="nf-x" aria-label="Close (Esc)">✕</button></div></div>
+<div class="nf-mbody" id="nfBody">
 <main>
 <p id="searchInfo" hidden></p>
 
@@ -1170,6 +1393,7 @@ adb connect &lt;phone-ip&gt;:&lt;port&gt;</code></pre></div>
   </div>
 </section>
 </main>
+</div></div></div>
 
 <footer>Made for Praveen · DL &amp; AI weekend study hub · offline ✅ · Progress isi browser mein save hota hai</footer>
 
@@ -1450,6 +1674,125 @@ search.addEventListener("input", () => {
 parseHash();
 loadPdf(currentPdf || PDFS[0].f);
 window.addEventListener("error", e => { console.error("hub error", e.message); });
+</script>
+<script id="netflix-js">
+/* Netflix-style browse rows + reader modal. Wraps the existing hub (showTab / agentNotesRoute / loadPdf); content untouched. */
+(function(){
+  'use strict';
+  var CARDS=[{"id": "ace", "row": "agent-eng", "top": "agent-eng", "sub": "ace", "pdf": null, "route": "agent-eng/ace", "title": "🧠 ACE: Agentic Context Engineering"}, {"id": "harness", "row": "agent-eng", "top": "agent-eng", "sub": "harness", "pdf": null, "route": "agent-eng/harness", "title": "🛠️ Coding Agent Harness"}, {"id": "api", "row": "agent-eng", "top": "agent-eng", "sub": "api", "pdf": null, "route": "agent-eng/api", "title": "📦 Anthropic API JSON"}, {"id": "inference", "row": "agent-eng", "top": "agent-eng", "sub": "inference", "pdf": null, "route": "agent-eng/inference", "title": "⚡ Inference Engineering"}, {"id": "subagents", "row": "agent-eng", "top": "agent-eng", "sub": "subagents", "pdf": null, "route": "agent-eng/subagents", "title": "🤖 Sub-Agents Deep Dive"}, {"id": "oneloop", "row": "agent-eng", "top": "agent-eng", "sub": "oneloop", "pdf": null, "route": "agent-eng/oneloop", "title": "🧩 Subagents or One Loop?"}, {"id": "memory", "row": "agent-systems", "top": "agent-systems", "sub": "memory", "pdf": null, "route": "agent-systems/memory", "title": "🧠 Agent Memory: MemGPT"}, {"id": "multiagent", "row": "agent-systems", "top": "agent-systems", "sub": "multiagent", "pdf": null, "route": "agent-systems/multiagent", "title": "🤝 Multi-Agent Systems"}, {"id": "tools", "row": "agent-systems", "top": "agent-systems", "sub": "tools", "pdf": null, "route": "agent-systems/tools", "title": "🔧 Tools + MCP"}, {"id": "alwayson", "row": "agent-systems", "top": "agent-systems", "sub": "alwayson", "pdf": null, "route": "agent-systems/alwayson", "title": "🌙 Always-On Agents"}, {"id": "wqkv", "row": "attn-prompt", "top": "attn-prompt", "sub": "wqkv", "pdf": null, "route": "attn-prompt/wqkv", "title": "🎯 W_q, W_k, W_v"}, {"id": "proactive", "row": "attn-prompt", "top": "attn-prompt", "sub": "proactive", "pdf": null, "route": "attn-prompt/proactive", "title": "🔔 Proactive Agents"}, {"id": "promptorder", "row": "attn-prompt", "top": "attn-prompt", "sub": "promptorder", "pdf": null, "route": "attn-prompt/promptorder", "title": "🔀 Prompt Order Sensitivity"}, {"id": "foundations", "row": "core", "top": "foundations", "sub": null, "pdf": null, "route": "foundations", "title": "🧱 DL Foundations: NN, NLP, Attention"}, {"id": "stt", "row": "core", "top": "stt", "sub": null, "pdf": null, "route": "stt", "title": "🎙️ STT, Mel & Whisper"}, {"id": "fourier", "row": "core", "top": "fourier", "sub": null, "pdf": null, "route": "fourier", "title": "🌊 Fourier Transform & Image Freq"}, {"id": "conv", "row": "core", "top": "conv", "sub": null, "pdf": null, "route": "conv", "title": "🔲 Convolution & Polynomials"}, {"id": "rag", "row": "systems", "top": "rag", "sub": null, "pdf": null, "route": "rag", "title": "📚 RAG & Chunking"}, {"id": "agents", "row": "systems", "top": "agents", "sub": null, "pdf": null, "route": "agents", "title": "🏭 AI Agents, Software Factory & LangGraph"}, {"id": "sandbox", "row": "systems", "top": "sandbox", "sub": null, "pdf": null, "route": "sandbox", "title": "📦 Sandboxes, Android Internals & Emulators"}, {"id": "overview", "row": "library", "top": "overview", "sub": null, "pdf": null, "route": "overview", "title": "🗺️ Overview & Checklist"}, {"id": "pdfs", "row": "library", "top": "pdfs", "sub": null, "pdf": null, "route": "pdfs", "title": "🗂️ All PDFs Library"}, {"id": "pdf:nn_from_scratch_lecture1_summary.pdf", "row": "pdf", "top": "pdfs", "sub": null, "pdf": "nn_from_scratch_lecture1_summary.pdf", "route": "pdfs/nn_from_scratch_lecture1_summary.pdf", "title": "📄 NNFS Lecture 1: Neurons & Layers"}, {"id": "pdf:nn_from_scratch_lecture2_summary.pdf", "row": "pdf", "top": "pdfs", "sub": null, "pdf": "nn_from_scratch_lecture2_summary.pdf", "route": "pdfs/nn_from_scratch_lecture2_summary.pdf", "title": "📄 NNFS Lecture 2: NumPy & Dot Product"}, {"id": "pdf:nn_from_scratch_lecture3_summary.pdf", "row": "pdf", "top": "pdfs", "sub": null, "pdf": "nn_from_scratch_lecture3_summary.pdf", "route": "pdfs/nn_from_scratch_lecture3_summary.pdf", "title": "📄 NNFS Lecture 3: Stacking Layers"}, {"id": "pdf:nn_from_scratch_lecture5_summary.pdf", "row": "pdf", "top": "pdfs", "sub": null, "pdf": "nn_from_scratch_lecture5_summary.pdf", "route": "pdfs/nn_from_scratch_lecture5_summary.pdf", "title": "📄 NNFS Lecture 5: Summation & Broadcasting"}, {"id": "pdf:nlp_visual_guide.pdf", "row": "pdf", "top": "pdfs", "sub": null, "pdf": "nlp_visual_guide.pdf", "route": "pdfs/nlp_visual_guide.pdf", "title": "📄 NLP Visual Guide (14 stops)"}, {"id": "pdf:self_attention_campusx_notes.pdf", "row": "pdf", "top": "pdfs", "sub": null, "pdf": "self_attention_campusx_notes.pdf", "route": "pdfs/self_attention_campusx_notes.pdf", "title": "📄 What is Self-Attention?"}, {"id": "pdf:self_attention_in_transformers_notes.pdf", "row": "pdf", "top": "pdfs", "sub": null, "pdf": "self_attention_in_transformers_notes.pdf", "route": "pdfs/self_attention_in_transformers_notes.pdf", "title": "📄 Self-Attention in Transformers (code)"}, {"id": "pdf:self_attention_geometric_intuition_notes.pdf", "row": "pdf", "top": "pdfs", "sub": null, "pdf": "self_attention_geometric_intuition_notes.pdf", "route": "pdfs/self_attention_geometric_intuition_notes.pdf", "title": "📄 Self-Attention Geometric Intuition"}, {"id": "pdf:why_self_attention_called_self_notes.pdf", "row": "pdf", "top": "pdfs", "sub": null, "pdf": "why_self_attention_called_self_notes.pdf", "route": "pdfs/why_self_attention_called_self_notes.pdf", "title": "📄 Why is Self-Attention called Self?"}, {"id": "pdf:multi_head_attention_notes.pdf", "row": "pdf", "top": "pdfs", "sub": null, "pdf": "multi_head_attention_notes.pdf", "route": "pdfs/multi_head_attention_notes.pdf", "title": "📄 Multi-head Attention"}, {"id": "pdf:positional_encoding_notes.pdf", "row": "pdf", "top": "pdfs", "sub": null, "pdf": "positional_encoding_notes.pdf", "route": "pdfs/positional_encoding_notes.pdf", "title": "📄 Positional Encoding"}, {"id": "pdf:cv_roadmap.pdf", "row": "pdf", "top": "pdfs", "sub": null, "pdf": "cv_roadmap.pdf", "route": "pdfs/cv_roadmap.pdf", "title": "📄 Computer Vision Roadmap"}, {"id": "pdf:rag_taj_mahal_slideshow.pdf", "row": "pdf", "top": "pdfs", "sub": null, "pdf": "rag_taj_mahal_slideshow.pdf", "route": "pdfs/rag_taj_mahal_slideshow.pdf", "title": "📄 RAG ka safar: Taj Mahal slideshow"}, {"id": "pdf:rag_workshop_part1_notes.pdf", "row": "pdf", "top": "pdfs", "sub": null, "pdf": "rag_workshop_part1_notes.pdf", "route": "pdfs/rag_workshop_part1_notes.pdf", "title": "📄 Production RAG Workshop Part 1"}, {"id": "pdf:stt_waveform_slides.pdf", "row": "pdf", "top": "pdfs", "sub": null, "pdf": "stt_waveform_slides.pdf", "route": "pdfs/stt_waveform_slides.pdf", "title": "📄 STT: Awaaz se numbers tak"}, {"id": "pdf:mel_spectrogram_slides.pdf", "row": "pdf", "top": "pdfs", "sub": null, "pdf": "mel_spectrogram_slides.pdf", "route": "pdfs/mel_spectrogram_slides.pdf", "title": "📄 Mel Spectrogram slides"}, {"id": "pdf:mel_spectrogram_shapes.pdf", "row": "pdf", "top": "pdfs", "sub": null, "pdf": "mel_spectrogram_shapes.pdf", "route": "pdfs/mel_spectrogram_shapes.pdf", "title": "📄 Mel Spectrogram: shapes"}, {"id": "pdf:fourier_real_life_notes.pdf", "row": "pdf", "top": "pdfs", "sub": null, "pdf": "fourier_real_life_notes.pdf", "route": "pdfs/fourier_real_life_notes.pdf", "title": "📄 Fourier: Real Life notes"}, {"id": "pdf:fourier_transform_slides.pdf", "row": "pdf", "top": "pdfs", "sub": null, "pdf": "fourier_transform_slides.pdf", "route": "pdfs/fourier_transform_slides.pdf", "title": "📄 Fourier Transform slides"}, {"id": "pdf:harness-engineering-hinglish.pdf", "row": "pdf", "top": "pdfs", "sub": null, "pdf": "harness-engineering-hinglish.pdf", "route": "pdfs/harness-engineering-hinglish.pdf", "title": "📄 Harness Engineering (paper notes)"}, {"id": "pdf:coding-agent-harness-notes-hinglish.pdf", "row": "pdf", "top": "pdfs", "sub": null, "pdf": "coding-agent-harness-notes-hinglish.pdf", "route": "pdfs/coding-agent-harness-notes-hinglish.pdf", "title": "📄 Design Your Own Coding Agent Harness"}, {"id": "pdf:coding-agent-harness-study-notes.pdf", "row": "pdf", "top": "pdfs", "sub": null, "pdf": "coding-agent-harness-study-notes.pdf", "route": "pdfs/coding-agent-harness-study-notes.pdf", "title": "📄 Build a Coding Agent Harness (workshop)"}], ROWS={"agent-eng": "🛠️ Agent Engineering & Harness", "agent-systems": "🧠 Memory, Multi-Agent & Always-On", "attn-prompt": "🎯 Attention Weights & Prompting", "core": "🧱 Core DL, Transformers & Signals", "systems": "🏭 Systems: RAG, Agents & Sandboxes", "library": "🗺️ Library & Revision", "pdf": "🗂️ All 22 PDFs Library"};
+  var GROUPS={"agent-eng":1,"agent-systems":1,"attn-prompt":1};
+  var byId={};CARDS.forEach(function(c,i){c.i=i;byId[c.id]=c;});
+  var modal=document.getElementById('nfModal'),mbody=document.getElementById('nfBody'),mtitle=document.getElementById('nfMTitle'),mrow=document.getElementById('nfMRow');
+  var bPrev=document.getElementById('nfPrev'),bNext=document.getElementById('nfNext'),bClose=document.getElementById('nfClose');
+  var lb=document.getElementById('agentLightbox');
+  var cur=null,lastFocus=null,syncQueued=false;
+  var cardEls=Array.prototype.slice.call(document.querySelectorAll('.nf-card[data-card]'));
+  function isOpen(){return !modal.hidden;}
+  function hashOf(c){return c.route;}
+  function seqOf(c){return CARDS.filter(function(x){return !!x.pdf===!!c.pdf;});}
+  function stateCard(){
+    var h='';try{h=decodeURIComponent(location.hash.slice(1));}catch(e){}
+    if(currentTab==='pdfs'){
+      if(cur&&cur.pdf&&byId['pdf:'+currentPdf])return byId['pdf:'+currentPdf];
+      if(h.indexOf('pdfs/')===0&&byId['pdf:'+h.slice(5)])return byId['pdf:'+h.slice(5)];
+      if(h.indexOf('pdf=')===0&&byId['pdf:'+h.slice(4)])return byId['pdf:'+h.slice(4)];
+      return byId.pdfs;
+    }
+    if(GROUPS[currentTab]){var p=document.querySelector('#tab-'+currentTab+' .agent-notes-scope > .panel.active');return p?byId[p.getAttribute('data-sub')]:null;}
+    return byId[currentTab]||null;
+  }
+  function route(c){
+    if(c.pdf){showTab('pdfs',false);loadPdf(c.pdf);}
+    else if(c.sub){window.agentNotesRoute(c.top+'/'+c.sub);}
+    else showTab(c.id,false);
+  }
+  function paint(){
+    if(!cur)return;
+    mtitle.textContent=cur.title;
+    var seq=seqOf(cur),k=seq.indexOf(cur);
+    mrow.textContent=(ROWS[cur.row]||'')+'  ·  '+(k+1)+' / '+seq.length;
+    bPrev.disabled=k<=0;bNext.disabled=k>=seq.length-1;
+    bPrev.title=k>0?'Prev: '+seq[k-1].title:'';bNext.title=k<seq.length-1?'Next: '+seq[k+1].title:'';
+    cardEls.forEach(function(el){el.classList.toggle('nf-active',el.getAttribute('data-card')===cur.id);});
+    document.title=cur.title.replace(/^\S+\s/,'')+' · DL & AI Study Hub';
+  }
+  function openCard(c,opts){
+    opts=opts||{};if(!c)return;
+    if(!isOpen())lastFocus=document.activeElement;
+    route(c);cur=c;
+    modal.hidden=false;document.body.classList.add('nf-lock');
+    paint();mbody.scrollTop=0;
+    if(!opts.keepHash&&history.replaceState)history.replaceState(null,'','#'+hashOf(c));
+    if(!opts.noFocus)setTimeout(function(){try{bClose.focus({preventScroll:true});}catch(e){}},30);
+  }
+  function closeModal(){
+    if(!isOpen())return;
+    modal.hidden=true;document.body.classList.remove('nf-lock');
+    document.title="Praveen's DL & AI Study Hub";
+    if(history.replaceState)history.replaceState(null,'',location.pathname+location.search);
+    var el=cur&&document.querySelector('.nf-card[data-card="'+cur.id.replace(/"/g,'\\"')+'"]');
+    try{(lastFocus&&lastFocus!==document.body?lastFocus:el||document.getElementById('search')).focus({preventScroll:true});}catch(e){}
+  }
+  function step(d){if(!cur)return;var seq=seqOf(cur),k=seq.indexOf(cur)+d;if(k>=0&&k<seq.length)openCard(seq[k],{noFocus:true});}
+  window.nfOpen=function(id){openCard(byId[id]);};window.nfClose=closeModal;
+  /* keep header in sync when the hub switches module inside the modal (sub-nav, prev/next module, quick-jump, lib items) */
+  function sync(){syncQueued=false;if(!isOpen())return;var c=stateCard();if(c&&c!==cur){cur=c;paint();mbody.scrollTop=0;if(history.replaceState&&!location.hash.slice(1))history.replaceState(null,'','#'+hashOf(c));}}
+  function queueSync(){if(!syncQueued){syncQueued=true;requestAnimationFrame(sync);}}
+  var _show=window.showTab;window.showTab=function(id,push){_show(id,push);queueSync();};
+  new MutationObserver(queueSync).observe(document.querySelector('#nfBody main'),{subtree:true,attributes:true,attributeFilter:['class','hidden']});
+  /* events */
+  cardEls.forEach(function(el){el.addEventListener('click',function(){openCard(byId[el.getAttribute('data-card')]);});});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-open]'),function(b){b.addEventListener('click',function(){openCard(byId[b.getAttribute('data-open')]);});});
+  bClose.addEventListener('click',closeModal);
+  document.getElementById('nfBackdrop').addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+  bPrev.addEventListener('click',function(){step(-1);});bNext.addEventListener('click',function(){step(1);});
+  window.addEventListener('keydown',function(e){
+    if(e.key!=='Escape'||!isOpen())return;
+    if(lb&&lb.classList.contains('open'))return; /* lightbox closes first */
+    e.preventDefault();closeModal();
+  },true);
+  document.getElementById('nfPdfs').addEventListener('click',function(){openCard(byId.pdfs);});
+  document.getElementById('nfCheck').addEventListener('click',function(){
+    openCard(byId.overview);
+    var box=document.querySelector('#tab-overview input[data-rev]'),card=box&&box.closest('.card');
+    if(card)setTimeout(function(){mbody.scrollTop=Math.max(0,card.getBoundingClientRect().top-mbody.getBoundingClientRect().top+mbody.scrollTop-10);},40);
+  });
+  document.getElementById('nfHome').addEventListener('click',function(e){e.preventDefault();closeModal();var s=document.getElementById('search');if(s.value){s.value='';s.dispatchEvent(new Event('input'));}window.scrollTo({top:0,behavior:'smooth'});});
+  Array.prototype.forEach.call(document.querySelectorAll('.nf-links [data-row]'),function(b){b.addEventListener('click',function(){
+    var r=document.getElementById(b.getAttribute('data-row'));if(!r)return;
+    var y=r.getBoundingClientRect().top+window.scrollY-document.getElementById('nfNav').offsetHeight-8;window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+  });});
+  Array.prototype.forEach.call(document.querySelectorAll('.nf-row-wrap'),function(w){
+    var t=w.querySelector('.nf-track');
+    w.querySelector('.nf-arrow.l').addEventListener('click',function(){t.scrollBy({left:-t.clientWidth*.85,behavior:'smooth'});});
+    w.querySelector('.nf-arrow.r').addEventListener('click',function(){t.scrollBy({left:t.clientWidth*.85,behavior:'smooth'});});
+  });
+  /* search: filter cards by title + full module text; Enter opens the first hit */
+  var cache={};
+  function hay(c){
+    if(cache[c.id])return cache[c.id];
+    var el=document.querySelector('.nf-card[data-card="'+c.id.replace(/"/g,'\\"')+'"]'),s=el?el.textContent:'';
+    if(c.pdf){var p=PDFS.find(function(x){return x.f===c.pdf;});if(p)s+=' '+p.t+' '+p.f+' '+p.n+' '+p.g+' pdf';}
+    else{var n=document.getElementById(c.sub?'panel-'+c.sub:'tab-'+c.id);if(n)s+=' '+n.textContent;}
+    return (cache[c.id]=s.toLowerCase());
+  }
+  var se=document.getElementById('search'),inf=document.getElementById('nfSearchInfo');
+  function first(){return cardEls.filter(function(el){return !el.classList.contains('nf-hide');})[0];}
+  se.addEventListener('input',function(){
+    var q=se.value.trim().toLowerCase(),hits=0;
+    document.body.classList.toggle('nf-searching',!!q);
+    cardEls.forEach(function(el){var m=!q||hay(byId[el.getAttribute('data-card')]).indexOf(q)>=0;el.classList.toggle('nf-hide',!m);el.classList.toggle('nf-match',!!q&&m);if(q&&m)hits++;});
+    Array.prototype.forEach.call(document.querySelectorAll('.nf-row'),function(r){r.classList.toggle('nf-hide',!!q&&!r.querySelector('.nf-card:not(.nf-hide)'));});
+    if(q){inf.hidden=false;inf.innerHTML='';var b=document.createElement('b');b.textContent=hits+' cards';inf.appendChild(b);inf.appendChild(document.createTextNode(' mile "'+se.value.trim()+'" ke liye'+(hits?' · Enter dabao to pehla module khulega':' · kuch aur try karo (jaise KV cache, mel, MCP)')));}
+    else inf.hidden=true;
+  });
+  se.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=first();if(f&&se.value.trim()){e.preventDefault();openCard(byId[f.getAttribute('data-card')]);}}});
+  /* deep links: #agent-eng/ace, #ace, #alwayson, #pdfs, #pdfs/file.pdf, #rag ... (hub parseHash already routed) */
+  function fromHash(){if(location.hash.length>1){var c=stateCard();if(c)openCard(c,{keepHash:true,noFocus:true});}}
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+})();
 </script>
 </body>
 </html>
